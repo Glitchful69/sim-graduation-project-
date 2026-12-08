@@ -81,7 +81,7 @@ Each requirement evaluates to `met | not_met | unknown`. Different grade scales 
   natural_sciences "Natural Sciences", social_sciences_humanities "Social Sciences & Humanities", general "General / Other"
 - **opportunity_type**: scholarship, internship
 - **CEFR**: A1 A2 B1 B2 C1 C2
-- **experience type**: Employment, Internship, Research, Volunteering
+- **experience type** (stored lowercase): employment, internship, research, volunteering (labels: Employment, Internship, Research, Volunteering)
 - **doc_type**: cv, motivation_letter, transcript, recommendation_letter, passport, language_certificate, other
 - **CV additional entry type**: certificate, achievement, reference, other (reference = name, role, organization; others = title, optional date, description)
 - **tracker_status (8)**: preparing "Preparing", submitted "Submitted", under_review "Under review", interview "Interview", accepted "Accepted", rejected "Rejected", waitlisted "Waitlisted", withdrawn "Withdrawn" (flow: Preparing → Submitted → Under review → Interview → Accepted / Rejected / Waitlisted / Withdrawn; new applications start at preparing)

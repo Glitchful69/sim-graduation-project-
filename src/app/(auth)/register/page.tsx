@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>register (stub)</div>;
+import { AuthForm } from "@/modules/auth/AuthForm";
+
+export default function RegisterPage() {
+  return <AuthForm mode="register" />;
 }
