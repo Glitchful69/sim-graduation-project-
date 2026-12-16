@@ -1,0 +1,68 @@
+import { EVENT_TYPE_LABELS } from "@/lib/enums";
+import { todayISO } from "@/lib/utils";
+import type { ApplicationEvent, TrackedApplication } from "@/types";
+
+export interface ReminderItem {
+  id: string;
+  kind: "deadline" | "event";
+  title: string;
+  subtitle: string;
+  dueAt: string; // YYYY-MM-DD or full ISO timestamp
+  daysRemaining: number;
+}
+
+const CLOSED_STATUSES = new Set(["accepted", "rejected", "withdrawn"]);
+
+function dayDiffFromToday(isoDateOrTimestamp: string, today: string): number {
+  const targetDay = isoDateOrTimestamp.slice(0, 10);
+  const a = new Date(`${today}T00:00:00Z`).getTime();
+  const b = new Date(`${targetDay}T00:00:00Z`).getTime();
+  return Math.round((b - a) / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * TODO(P4): Replace this local fallback with the shared selector exported by Person 4 at:
+ *   @/modules/tracker/reminders
+ * once Person 4 ships it.
+ */
+export function selectDueWithinSevenDays(
+  applications: TrackedApplication[],
+  events: ApplicationEvent[],
+  windowDays = 7,
+): ReminderItem[] {
+  const today = todayISO();
+  const items: ReminderItem[] = [];
+  const appById = new Map(applications.map((a) => [a.id, a]));
+
+  for (const app of applications) {
+    if (!app.deadline || CLOSED_STATUSES.has(app.status)) continue;
+    const diff = dayDiffFromToday(app.deadline, today);
+    if (diff >= 0 && diff <= windowDays) {
+      items.push({
+        id: `deadline-${app.id}`,
+        kind: "deadline",
+        title: app.title,
+        subtitle: `${app.organization} · Application deadline`,
+        dueAt: app.deadline,
+        daysRemaining: diff,
+      });
+    }
+  }
+
+  for (const ev of events) {
+    const diff = dayDiffFromToday(ev.event_at, today);
+    if (diff >= 0 && diff <= windowDays) {
+      const parentApp = appById.get(ev.application_id);
+      items.push({
+        id: `event-${ev.id}`,
+        kind: "event",
+        title: parentApp ? `${EVENT_TYPE_LABELS[ev.type]}: ${parentApp.title}` : EVENT_TYPE_LABELS[ev.type],
+        subtitle: ev.note?.trim() || (parentApp ? parentApp.organization : "Scheduled event"),
+        dueAt: ev.event_at,
+        daysRemaining: diff,
+      });
+    }
+  }
+
+  return items.sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+}
