@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>ai-review (stub)</div>;
+import { AiReview } from "@/modules/ai-review/AiReview";
+
+export default function AiReviewPage() {
+  return <AiReview />;
 }
