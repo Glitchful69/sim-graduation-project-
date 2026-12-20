@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>workspace (stub)</div>;
+import { WorkspaceView } from "@/modules/workspace/WorkspaceView";
+
+export default function WorkspacePage() {
+  return <WorkspaceView />;
 }
