@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>compatibility (stub)</div>;
+import { CompatibilityView } from "@/modules/compatibility/CompatibilityView";
+
+export default function CompatibilityPage() {
+  return <CompatibilityView />;
 }
