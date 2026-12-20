@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>dashboard (stub)</div>;
+import { DashboardView } from "@/modules/dashboard/DashboardView";
+
+export default function DashboardPage() {
+  return <DashboardView />;
 }

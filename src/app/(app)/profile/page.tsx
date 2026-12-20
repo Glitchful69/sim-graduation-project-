@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>profile (stub)</div>;
+import { ProfileView } from "@/modules/profile/ProfileView";
+
+export default function ProfilePage() {
+  return <ProfileView />;
 }

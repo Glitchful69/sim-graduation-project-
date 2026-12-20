@@ -1,3 +1,5 @@
-export default function Page() {
-  return <div>blogs (stub)</div>;
+import { BlogsListView } from "@/modules/blogs/BlogsListView";
+
+export default function BlogsPage() {
+  return <BlogsListView />;
 }
