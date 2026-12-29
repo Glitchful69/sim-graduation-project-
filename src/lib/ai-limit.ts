@@ -9,7 +9,12 @@ export interface QuotaResult {
   limit: number;
 }
 
-const limit = () => Number(process.env.AI_DAILY_LIMIT) || 10;
+const limit = () => {
+  const raw = process.env.AI_DAILY_LIMIT;
+  if (raw === undefined || raw.trim() === "") return 10;
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 10;
+};
 const memory = new Map<string, number>(); // mock mode: "userId|YYYY-MM-DD" -> count
 
 /** Checks the daily limit and, if allowed, records one use. */
@@ -26,13 +31,15 @@ export async function consumeAiQuota(userId: string, kind: AiKind): Promise<Quot
   }
 
   const supabase = await getServerSupabase();
-  const { count } = await supabase
+  const { count, error: countError } = await supabase
     .from("ai_usage")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .gte("created_at", `${day}T00:00:00Z`);
+  if (countError) throw countError;
   const used = count ?? 0;
   if (used >= max) return { ok: false, used, limit: max };
-  await supabase.from("ai_usage").insert({ user_id: userId, kind });
+  const { error: insertError } = await supabase.from("ai_usage").insert({ user_id: userId, kind });
+  if (insertError) throw insertError;
   return { ok: true, used: used + 1, limit: max };
 }
