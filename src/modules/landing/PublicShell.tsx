@@ -212,9 +212,17 @@ export function PublicShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <p className="mt-10 border-t border-slate-100 pt-6 text-xs text-slate-500">
-            © {year} SIMS · Scholarships &amp; Internships Management System
-          </p>
+          <div className="mt-10 flex flex-col gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {year} SIMS · Scholarships &amp; Internships Management System</p>
+            <nav aria-label="Legal" className="flex items-center gap-6">
+              <Link href="/privacy" className={NAV_LINK}>
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className={NAV_LINK}>
+                Terms of Use
+              </Link>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

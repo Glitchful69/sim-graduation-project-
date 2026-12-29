@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Info, ShieldCheck, Sparkles } from "lucide-react";
 import { Button, Card, EmptyState, Select, Spinner } from "@/components/ui";
 import { DOC_TYPE_LABELS } from "@/lib/enums";
-import { AiRequestError, postAi } from "@/lib/p3/ai-client";
+import { aiErrorTitle, AiRequestError, postAi } from "@/lib/p3/ai-client";
 import {
   AI_REVIEW_ONLY_MESSAGE,
   isReviewable,
@@ -60,11 +60,12 @@ export function AiReview() {
     setRunError(null);
     try {
       // Minimal data: only the document type and its (truncated) text are sent.
+      const { text: reviewText, truncated: clientTruncated } = truncateForReview(text);
       const data = await postAi<ReviewResponse>("/api/ai/review", {
         doc_type: selected.doc_type,
-        text: truncateForReview(text).text,
+        text: reviewText,
       } satisfies ReviewRequest);
-      setReview({ docId: selected.id, data });
+      setReview({ docId: selected.id, data: { ...data, truncated: data.truncated || clientTruncated } });
     } catch (err) {
       setRunError(err instanceof AiRequestError ? err : new AiRequestError("The review failed.", 0));
     } finally {
@@ -116,6 +117,7 @@ export function AiReview() {
                 label: `${d.title} · ${DOC_TYPE_LABELS[d.doc_type]} · ${d.source === "generated" ? "Created in SIMS" : "Uploaded PDF"}`,
               }))}
               value={selectedId}
+              disabled={running}
               onChange={(e) => {
                 setSelectedId(e.target.value);
                 setRunError(null);
@@ -170,6 +172,7 @@ export function AiReview() {
                     <input
                       type="checkbox"
                       checked={consent}
+                      disabled={running}
                       onChange={(e) => setConsent(e.target.checked)}
                       className="h-4 w-4 rounded border-slate-300 text-indigo-600"
                     />
@@ -179,7 +182,7 @@ export function AiReview() {
 
                 {runError && (
                   <ErrorNotice
-                    title="The review didn't complete"
+                    title={aiErrorTitle(runError, "The review didn't complete")}
                     message={runError.message}
                     onRetry={runError.retryable ? run : undefined}
                   />

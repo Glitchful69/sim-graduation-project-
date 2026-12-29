@@ -4,7 +4,7 @@ import { z } from "zod";
 import { DOC_TYPES, FIELDS, OPPORTUNITY_TYPES, REQUIREMENT_STATUSES, TARGET_LEVELS, TIERS, type DocType, type Tier } from "@/lib/enums";
 
 // ---- Limits (minimal data + length caps) ----
-export const MAX_REVIEW_CHARS = 6000; // review text is truncated to this before it is sent to the AI
+export const MAX_REVIEW_CHARS = 15_000; // V1.1 baseline: review text is capped at 15,000 chars before sending to AI
 export const MAX_ANSWER_CHARS = 1500; // per letter answer
 export const MAX_LETTER_CHARS = 10_000; // generated/edited letter text
 
