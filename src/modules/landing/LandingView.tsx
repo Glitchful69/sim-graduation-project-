@@ -1,39 +1,138 @@
 "use client";
+// OWNER: P2. Public landing page: hero, how it works, feature highlights, recent guides, final CTA.
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, ArrowRight, CalendarCheck, Compass, FileText, UserRound } from "lucide-react";
-import { Button, Card, EmptyState, Spinner } from "@/components/ui";
+import {
+  AlertCircle,
+  ArrowRight,
+  CalendarCheck,
+  CheckCircle2,
+  Compass,
+  FileText,
+  FolderOpen,
+  PenLine,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
+import { Badge, Button, Card, EmptyState, Spinner } from "@/components/ui";
+import { TIER_LABELS } from "@/lib/enums";
 import { BlogCard } from "@/modules/blogs/BlogCard";
 import { listBlogs } from "@/repos/blogs";
 import type { Blog } from "@/types";
 
-const STEPS = [
+const CTA_BASE =
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
+const CTA_PRIMARY = `${CTA_BASE} bg-indigo-600 text-white shadow-sm hover:bg-indigo-700`;
+const CTA_SECONDARY = `${CTA_BASE} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`;
+
+const VALUE_POINTS = [
+  "Rule-based eligibility, no guesswork",
+  "CVs and motivation letters in one workspace",
+  "Deadline and interview reminders 7 days ahead",
+];
+
+const STEPS: { number: string; title: string; description: string; icon: LucideIcon }[] = [
   {
-    step: "1",
-    title: "Complete your profile",
-    description: "Add your education level, intended field, GPA, languages, skills, and experiences once.",
+    number: "01.",
+    title: "Complete your student profile",
+    description:
+      "Enter your nationality, current degree, target level, intended field, grades, and languages once.",
     icon: UserRound,
   },
   {
-    step: "2",
-    title: "Check compatibility",
-    description: "Instantly see which scholarships and internships you are eligible for, with transparent rule checks.",
+    number: "02.",
+    title: "Verify rule-based compatibility",
+    description:
+      "See which active scholarships and internships you are eligible for, which need more information, and why.",
     icon: Compass,
   },
   {
-    step: "3",
-    title: "Prepare documents",
-    description: "Build a structured CV, draft field-tailored motivation letters, and review them before submission.",
+    number: "03.",
+    title: "Build CVs, letters, and packages",
+    description:
+      "Upload PDFs or draft a clean CV and motivation letter in SIMS, then group them into application packages.",
     icon: FileText,
   },
   {
-    step: "4",
-    title: "Track every deadline",
-    description: "Follow your applications from Preparing to Accepted with 7-day reminders and interview events.",
+    number: "04.",
+    title: "Track statuses and deadlines",
+    description:
+      "Follow every application from Preparing to Accepted with a calendar of deadlines and interviews.",
     icon: CalendarCheck,
   },
 ];
+
+const FEATURES: { title: string; description: string; icon: LucideIcon }[] = [
+  {
+    title: "Compatibility check",
+    description: "Every requirement is marked met, not met, or unknown, so you always know why.",
+    icon: Compass,
+  },
+  {
+    title: "CV Builder",
+    description: "One clean template, imported from your profile and exported to PDF.",
+    icon: FileText,
+  },
+  {
+    title: "Letter Assistant",
+    description: "Answer guided questions tailored to your field and get an editable motivation letter.",
+    icon: PenLine,
+  },
+  {
+    title: "AI Review",
+    description: "Essential changes and strengths for your CV or motivation letter, with no invented details.",
+    icon: Sparkles,
+  },
+  {
+    title: "My Applications",
+    description: "Keep CVs, letters, and PDF documents together in one package per opportunity.",
+    icon: FolderOpen,
+  },
+  {
+    title: "Tracker & calendar",
+    description: "Status history, notes, interview events, and in-app reminders for what's due soon.",
+    icon: CalendarCheck,
+  },
+];
+
+const ABOUT_STATS = [
+  { value: "3", label: "clear eligibility results" },
+  { value: "8", label: "application stages tracked" },
+  { value: "7 days", label: "reminder window" },
+  { value: "Free", label: "for every student" },
+];
+
+const PRINCIPLES: { title: string; description: string; icon: LucideIcon }[] = [
+  {
+    title: "Transparent rules",
+    description:
+      "Eligibility comes from each opportunity's published requirements. Missing information is marked as unknown, never as a rejection.",
+    icon: Scale,
+  },
+  {
+    title: "AI that explains, not decides",
+    description:
+      "AI only explains your results and reviews your CV or letter. It never changes your eligibility and never invents experience.",
+    icon: Sparkles,
+  },
+  {
+    title: "Your data stays minimal",
+    description:
+      "Only what a review needs is sent to the AI, after you agree. No paid services, no payment details, no ads.",
+    icon: ShieldCheck,
+  },
+];
+
+const TIER_PREVIEW = [
+  { tier: "eligible", tone: "green" },
+  { tier: "needs_info", tone: "amber" },
+  { tier: "not_compatible", tone: "red" },
+] as const;
 
 export function LandingView() {
   const [recentBlogs, setRecentBlogs] = useState<Blog[]>([]);
@@ -60,55 +159,178 @@ export function LandingView() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <div className="max-w-3xl space-y-6">
-            <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+      <section id="home" className="scroll-mt-24 border-b border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
+            <Badge tone="blue" className="px-3 py-1 font-semibold">
               Scholarships &amp; Internships Management System
-            </span>
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Find eligible opportunities, prepare stronger applications, never miss a deadline.
+            </Badge>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance text-slate-900 sm:text-5xl">
+              Apply to scholarships and internships you actually qualify for.
             </h1>
-            <p className="text-lg leading-relaxed text-slate-600">
-              SIMS brings profile-based eligibility matching, CV &amp; motivation letter preparation, document
-              packages, and application tracking into one focused student workspace.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              SIMS checks your academic profile against each programme&apos;s rules, organizes your CV and
+              motivation letters into packages, and keeps every deadline and interview in one place.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-              >
-                Create free account <ArrowRight size={16} />
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/register" className={CTA_PRIMARY}>
+                Create free account
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
-              >
+              <Link href="/login" className={CTA_SECONDARY}>
                 Log in
               </Link>
+            </div>
+
+            <ul className="mt-8 space-y-2.5">
+              {VALUE_POINTS.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm text-slate-700">
+                  <CheckCircle2 size={18} className="mt-px shrink-0 text-emerald-600" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm lg:aspect-auto lg:min-h-[440px]">
+                <Image
+                  src="/images/hero-campus.jpg"
+                  alt="Students studying in a sunlit university library"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="object-cover"
+                />
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="absolute bottom-4 left-4 hidden rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur sm:block"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Transparent eligibility
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {TIER_PREVIEW.map(({ tier, tone }) => (
+                    <Badge key={tier} tone={tone}>
+                      {TIER_LABELS[tier]}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="mb-8 space-y-2">
-          <h2 className="text-2xl font-bold text-slate-900">How SIMS works</h2>
-          <p className="text-sm text-slate-600">Four clear steps from profile setup to submission tracking.</p>
+      {/* About us */}
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="text-sm font-semibold text-indigo-700">About us</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-balance text-slate-900 sm:text-3xl">
+              Built by students, for students chasing their next opportunity
+            </h2>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-600">
+              <p>
+                SIMS started as a university graduation project by a team of four students. We kept running into
+                the same problem: scholarship and internship requirements are scattered across dozens of websites,
+                every programme words them differently, and it&apos;s easy to spend hours on an application you were
+                never eligible for.
+              </p>
+              <p>
+                Our goal is simple: show you clearly which opportunities match your profile, help you prepare
+                strong documents, and make sure no deadline slips by.
+              </p>
+            </div>
+          </div>
+
+          <ul className="grid grid-cols-2 gap-4 lg:col-span-5">
+            {ABOUT_STATS.map(({ value, label }) => (
+              <li key={label}>
+                <Card className="h-full p-5">
+                  <p className="text-2xl font-bold tracking-tight text-indigo-700 sm:text-3xl">{value}</p>
+                  <p className="mt-1 text-sm text-slate-600">{label}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(({ step, title, description, icon: Icon }) => (
-            <Card key={step} className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
-                  <Icon size={18} />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {PRINCIPLES.map(({ title, description, icon: Icon }) => (
+            <div key={title} className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-6">
+              <Icon size={20} className="text-indigo-700" aria-hidden="true" />
+              <h3 className="mt-3 text-base font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="scroll-mt-24 border-y border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-indigo-700">Services</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-balance text-slate-900 sm:text-3xl">
+                Everything you need for an application, in one place
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                No more spreadsheets, scattered PDFs, or missed deadlines.
+              </p>
+            </div>
+            <Link
+              href="/register"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-indigo-700 hover:text-indigo-800"
+            >
+              Get started free <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map(({ title, description, icon: Icon }) => (
+              <Card key={title} className="flex gap-4 p-6 transition hover:border-indigo-200 hover:shadow-md">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
+                  <Icon size={18} aria-hidden="true" />
                 </span>
-                <span className="text-xs font-semibold text-slate-400">Step {step}</span>
+                <div>
+                  <h3 className="text-base font-semibold text-slate-900">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-indigo-700">How it works</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-balance text-slate-900 sm:text-3xl">
+            How SIMS works from profile to submission
+          </h2>
+          <p className="mt-3 text-base text-slate-600">
+            Four structured steps that keep eligibility transparent and your documents ready.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ number, title, description, icon: Icon }) => (
+            <Card key={number} className="flex flex-col p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-sm font-semibold tabular-nums text-indigo-700">{number}</span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
               </div>
-              <h3 className="font-semibold text-slate-900">{title}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+              <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
             </Card>
           ))}
         </div>
@@ -116,74 +338,82 @@ export function LandingView() {
 
       {/* Recent 3 blogs */}
       <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1">
-              <h2 className="text-2xl font-bold text-slate-900">Recent Student Guides</h2>
-              <p className="text-sm text-slate-600">Advice on scholarships, technical CVs, letters, and interviews.</p>
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-indigo-700">Guides</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Application guides &amp; articles
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                Practical advice on eligibility, academic CVs, motivation letters, and interviews.
+              </p>
             </div>
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-indigo-700 hover:text-indigo-800"
             >
-              View all articles <ArrowRight size={15} />
+              Browse all guides <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
-
-          {loading ? (
-            <div className="flex min-h-[20vh] items-center justify-center">
-              <Spinner />
-            </div>
-          ) : error ? (
-            <Card className="space-y-3 border-red-200 bg-red-50">
-              <div className="flex items-center gap-2 text-red-800">
-                <AlertCircle size={18} />
-                <h3 className="font-semibold">Unable to load recent articles</h3>
+  
+          <div className="mt-10">
+            {loading ? (
+              <div className="flex min-h-[20vh] items-center justify-center">
+                <Spinner />
               </div>
-              <p className="text-sm text-red-700">{error}</p>
-              <Button type="button" variant="secondary" onClick={loadBlogs}>
-                Try again
-              </Button>
-            </Card>
-          ) : recentBlogs.length === 0 ? (
-            <EmptyState
-              title="No articles published yet"
-              description="Check back soon for scholarship and internship preparation guides."
-            />
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {recentBlogs.map((blog) => (
-                <BlogCard key={blog.id} blog={blog} />
-              ))}
-            </div>
-          )}
+            ) : error ? (
+              <Card className="space-y-3 border-red-200 bg-red-50">
+                <div className="flex items-center gap-2 text-red-800">
+                  <AlertCircle size={18} aria-hidden="true" />
+                  <h3 className="font-semibold">Unable to load recent articles</h3>
+                </div>
+                <p className="text-sm text-red-700">{error}</p>
+                <Button type="button" variant="secondary" onClick={() => void loadBlogs()}>
+                  Try again
+                </Button>
+              </Card>
+            ) : recentBlogs.length === 0 ? (
+              <EmptyState
+                title="No articles published yet"
+                description="Check back soon for scholarship and internship preparation guides."
+              />
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {recentBlogs.map((blog) => (
+                  <BlogCard key={blog.id} blog={blog} />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <Card className="flex flex-col items-start justify-between gap-6 border-indigo-200 bg-indigo-700 p-8 text-white sm:flex-row sm:items-center">
-          <div className="space-y-2">
-            <h2 className="text-2xl font-bold">Ready to organize your next application?</h2>
-            <p className="max-w-xl text-sm text-indigo-100">
-              Sign up in seconds to check your eligibility across opportunities, or log in to resume your workspace.
+      {/* Final CTA */}
+      <section className="bg-slate-900 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 sm:py-16 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl space-y-3">
+            <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+              Start organizing your next scholarship or internship application
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+              Create an account to build your academic profile, or log in to pick up your saved packages and
+              deadlines.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
-            >
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/register" className={`${CTA_BASE} bg-indigo-500 text-white hover:bg-indigo-400 focus-visible:ring-offset-slate-900`}>
               Register now
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-lg border border-indigo-400 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600"
+              className={`${CTA_BASE} border border-slate-600 text-white hover:bg-slate-800 focus-visible:ring-offset-slate-900`}
             >
               Log in
             </Link>
           </div>
-        </Card>
+        </div>
       </section>
     </div>
   );
