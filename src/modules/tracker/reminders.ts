@@ -16,22 +16,8 @@ export interface ReminderItem {
 
 const CLOSED_STATUSES = new Set(["accepted", "rejected", "withdrawn"]);
 
-function toTargetDateKey(isoDateOrTimestamp: string): string {
-  if (!isoDateOrTimestamp.includes("T")) {
-    return isoDateOrTimestamp.slice(0, 10);
-  }
-  const parsed = new Date(isoDateOrTimestamp);
-  if (Number.isNaN(parsed.getTime())) {
-    return isoDateOrTimestamp.slice(0, 10);
-  }
-  const y = parsed.getFullYear();
-  const m = String(parsed.getMonth() + 1).padStart(2, "0");
-  const d = String(parsed.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
 function dayDiffFromToday(isoDateOrTimestamp: string, today: string): number {
-  const targetDay = toTargetDateKey(isoDateOrTimestamp);
+  const targetDay = isoDateOrTimestamp.slice(0, 10);
   const a = new Date(`${today}T00:00:00Z`).getTime();
   const b = new Date(`${targetDay}T00:00:00Z`).getTime();
   return Math.round((b - a) / (1000 * 60 * 60 * 24));

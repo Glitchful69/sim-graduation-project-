@@ -202,7 +202,9 @@ export function WorkspaceView() {
       return;
     }
 
-    if (file.type !== "application/pdf") {
+    const looksLikePdf =
+      file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (!looksLikePdf || (file.type && file.type !== "application/pdf")) {
       setUploadFile(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       setUploadError("Only PDF files are supported. Please select a valid .pdf file.");

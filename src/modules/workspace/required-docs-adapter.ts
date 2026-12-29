@@ -1,9 +1,5 @@
-// OWNER: P4. Adapter for P3's checkRequiredDocuments(@/lib/p3/eligibility).
-import type { DocType } from "@/lib/enums";
-import {
-  checkRequiredDocuments as checkP3RequiredDocuments,
-  docTypeLabel,
-} from "@/lib/p3/eligibility";
+// OWNER: P4. Local adapter for P3's checkRequiredDocuments(@/lib/p3/eligibility).
+import { DOC_TYPE_LABELS, type DocType } from "@/lib/enums";
 import type { Document } from "@/types";
 
 export interface RequiredDocumentCheckItem {
@@ -20,25 +16,31 @@ export interface RequiredDocumentsCheckSummary {
   isComplete: boolean;
 }
 
+/**
+ * TODO(P3): Replace this local stub with:
+ *   import { checkRequiredDocuments } from "@/lib/p3/eligibility";
+ * once Person 3 ships src/lib/p3/eligibility.ts.
+ */
 export function checkRequiredDocuments(
   requiredDocuments: DocType[],
   packageDocuments: Document[],
 ): RequiredDocumentsCheckSummary {
-  const result = checkP3RequiredDocuments(requiredDocuments, packageDocuments);
-  const presentSet = new Set(result.present);
   const uniqueRequired = Array.from(new Set(requiredDocuments));
+  const items: RequiredDocumentCheckItem[] = uniqueRequired.map((docType) => {
+    const matchingDocs = packageDocuments.filter((d) => d.doc_type === docType);
+    return {
+      docType,
+      label: DOC_TYPE_LABELS[docType],
+      present: matchingDocs.length > 0,
+      matchingDocs,
+    };
+  });
 
-  const items: RequiredDocumentCheckItem[] = uniqueRequired.map((docType) => ({
-    docType,
-    label: docTypeLabel(docType),
-    present: presentSet.has(docType),
-    matchingDocs: packageDocuments.filter((d) => d.doc_type === docType),
-  }));
-
+  const presentCount = items.filter((item) => item.present).length;
   return {
     items,
-    presentCount: result.present.length,
+    presentCount,
     totalCount: items.length,
-    isComplete: items.length > 0 && result.missing.length === 0,
+    isComplete: items.length > 0 && presentCount === items.length,
   };
 }
