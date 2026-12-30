@@ -6,7 +6,7 @@ import * as mock from "./mock";
 import * as live from "./supabase";
 
 export interface OpportunitiesRepo {
-  listOpportunities(opts?: { includeExpired?: boolean }): Promise<T.Opportunity[]>;  // sorted by deadline asc; expired excluded by default
+  listOpportunities(opts?: { includeExpired?: boolean }): Promise<T.Opportunity[]>;  // sorted by deadline asc; includes all opportunities (including expired)
   getOpportunity(id: string): Promise<T.Opportunity | null>;
 }
 

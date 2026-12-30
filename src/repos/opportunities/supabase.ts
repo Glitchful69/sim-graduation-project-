@@ -1,13 +1,10 @@
 // OWNER: P1. Live opportunities repo (table `opportunities`, public read).
 import { getSupabase } from "@/lib/supabase/client";
-import { todayISO } from "@/lib/utils";
 import type { Opportunity } from "@/types";
 import type { OpportunitiesRepo } from "./index";
 
-export const listOpportunities: OpportunitiesRepo["listOpportunities"] = async (opts) => {
-  let q = getSupabase().from("opportunities").select("*").order("deadline", { ascending: true });
-  if (!opts?.includeExpired) q = q.gte("deadline", todayISO());
-  const { data, error } = await q;
+export const listOpportunities: OpportunitiesRepo["listOpportunities"] = async () => {
+  const { data, error } = await getSupabase().from("opportunities").select("*").order("deadline", { ascending: true });
   if (error) throw error;
   return (data ?? []) as Opportunity[];
 };

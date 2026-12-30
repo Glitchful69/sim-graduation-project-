@@ -1,5 +1,4 @@
 import { CEFR_LEVELS, type RequirementStatus, type Tier } from "@/lib/enums";
-import { todayISO } from "@/lib/utils";
 import type { CompatibilityResult, Opportunity, Profile, Requirement, RequirementResult } from "@/types";
 
 function evalRequirement(profile: Profile | null, req: Requirement): RequirementResult {
@@ -80,10 +79,7 @@ function evalRequirement(profile: Profile | null, req: Requirement): Requirement
 }
 
 function computeCompatibilityFallback(profile: Profile | null, opportunities: Opportunity[]): CompatibilityResult[] {
-  const today = todayISO();
-
   return opportunities
-    .filter((opp) => opp.deadline >= today)
     .map((opp) => {
       const results: RequirementResult[] = [];
 

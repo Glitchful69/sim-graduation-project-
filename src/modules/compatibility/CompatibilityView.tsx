@@ -92,7 +92,7 @@ export function CompatibilityView() {
   }, []);
   useRefreshOnFocus(refreshProfile);
 
-  // Expired opportunities are excluded by the engine; rows arrive sorted by tier, then nearest deadline.
+  // All opportunities (including expired) are evaluated; rows arrive sorted by tier, then nearest deadline.
   const rows = useMemo<Row[]>(() => {
     const byId = new Map(opportunities.map((o) => [o.id, o]));
     return getCompatibilityResults(profile, opportunities).flatMap((result) => {
@@ -207,7 +207,7 @@ export function CompatibilityView() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
           <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <span>
-              Showing {visible.length} of {rows.length} open {rows.length === 1 ? "opportunity" : "opportunities"}
+              Showing {visible.length} of {rows.length} {rows.length === 1 ? "opportunity" : "opportunities"}
             </span>
             {TIERS.map((t) => (
               <Badge key={t} tone={TIER_TONES[t]}>
@@ -227,7 +227,7 @@ export function CompatibilityView() {
 
       {rows.length === 0 ? (
         <EmptyState
-          title="No open opportunities right now"
+          title="No opportunities right now"
           description="New scholarships and internships are added regularly. Check back soon."
         />
       ) : visible.length === 0 ? (
