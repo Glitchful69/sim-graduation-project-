@@ -10,7 +10,7 @@ const LINE_HEIGHT = 15;
 const SECTION_GAP = 14;
 
 function sanitizeFilename(name: string, fallback: string): string {
-  const cleaned = name
+  const cleaned = (name ?? "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -35,7 +35,7 @@ function createWriter(doc: jsPDF) {
     text: string,
     opts?: { fontSize?: number; bold?: boolean; italic?: boolean; color?: [number, number, number]; lineHeight?: number },
   ) => {
-    const trimmed = text.trim();
+    const trimmed = (text ?? "").trim();
     if (!trimmed) return;
     const fontSize = opts?.fontSize ?? 10.5;
     const lh = opts?.lineHeight ?? Math.max(LINE_HEIGHT, fontSize * 1.38);
@@ -87,7 +87,7 @@ function formatDateRange(start?: string, end?: string): string {
 }
 
 function formatAdditionalEntry(entry: CvAdditionalEntry): { header: string; detail?: string } | null {
-  const label = CV_ADDITIONAL_TYPE_LABELS[entry.type];
+  const label = CV_ADDITIONAL_TYPE_LABELS[entry.type] ?? "Other";
   if (entry.type === "reference") {
     const parts = [entry.name?.trim(), entry.role?.trim(), entry.organization?.trim()].filter(Boolean);
     if (parts.length === 0) return null;
@@ -112,29 +112,36 @@ export function exportCvToPdf(cv: CvContent, fileName?: string): void {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const w = createWriter(doc);
 
-  const name = cv.personal.full_name?.trim() || "Curriculum Vitae";
+  const personal = cv?.personal;
+  const name = (personal?.full_name ?? "").trim() || "Curriculum Vitae";
   w.writeLines(name, { fontSize: 20, bold: true, color: [15, 23, 42], lineHeight: 26 });
 
   const contactParts = [
-    cv.personal.email?.trim(),
-    cv.personal.phone?.trim(),
-    cv.personal.location?.trim(),
+    personal?.email?.trim(),
+    personal?.phone?.trim(),
+    personal?.location?.trim(),
   ].filter(Boolean);
   if (contactParts.length > 0) {
     w.writeLines(contactParts.join("  |  "), { fontSize: 10, color: [71, 85, 105], lineHeight: 15 });
   }
 
-  if (cv.personal.summary?.trim()) {
+  if (personal?.summary?.trim()) {
     w.writeSectionHeading("Summary");
-    w.writeLines(cv.personal.summary, { fontSize: 10.5 });
+    w.writeLines(personal.summary, { fontSize: 10.5 });
   }
 
-  const experience = cv.experience.filter((e) => e.title.trim() || e.organization.trim() || e.description?.trim());
+  const experience = (Array.isArray(cv?.experience) ? cv.experience : []).filter(
+    (e) =>
+      Boolean(e) &&
+      ((e.title ?? "").trim() || (e.organization ?? "").trim() || (e.description ?? "").trim()),
+  );
   if (experience.length > 0) {
     w.writeSectionHeading("Experience");
     experience.forEach((exp, idx) => {
       const range = formatDateRange(exp.start_date, exp.end_date);
-      const titleLine = [exp.title.trim(), exp.organization.trim()].filter(Boolean).join(" — ");
+      const titleLine = [(exp.title ?? "").trim(), (exp.organization ?? "").trim()]
+        .filter(Boolean)
+        .join(" — ");
       if (titleLine) {
         w.writeLines(titleLine, { fontSize: 11, bold: true, color: [15, 23, 42] });
       }
@@ -148,12 +155,18 @@ export function exportCvToPdf(cv: CvContent, fileName?: string): void {
     });
   }
 
-  const education = cv.education.filter((e) => e.institution.trim() || e.degree.trim() || e.details?.trim());
+  const education = (Array.isArray(cv?.education) ? cv.education : []).filter(
+    (e) =>
+      Boolean(e) &&
+      ((e.institution ?? "").trim() || (e.degree ?? "").trim() || (e.details ?? "").trim()),
+  );
   if (education.length > 0) {
     w.writeSectionHeading("Education");
     education.forEach((edu, idx) => {
       const range = formatDateRange(edu.start_date, edu.end_date);
-      const head = [edu.degree.trim(), edu.institution.trim()].filter(Boolean).join(" — ");
+      const head = [(edu.degree ?? "").trim(), (edu.institution ?? "").trim()]
+        .filter(Boolean)
+        .join(" — ");
       if (head) {
         w.writeLines(head, { fontSize: 11, bold: true, color: [15, 23, 42] });
       }
@@ -167,22 +180,30 @@ export function exportCvToPdf(cv: CvContent, fileName?: string): void {
     });
   }
 
-  const skills = cv.skills.map((s) => s.trim()).filter(Boolean);
+  const skills = (Array.isArray(cv?.skills) ? cv.skills : [])
+    .map((s) => (typeof s === "string" ? s.trim() : ""))
+    .filter(Boolean);
   if (skills.length > 0) {
     w.writeSectionHeading("Skills");
     w.writeLines(skills.join("  •  "), { fontSize: 10.5 });
   }
 
-  const languages = cv.languages.filter((l) => l.language.trim());
+  const languages = (Array.isArray(cv?.languages) ? cv.languages : []).filter(
+    (l) => Boolean(l) && (l.language ?? "").trim(),
+  );
   if (languages.length > 0) {
     w.writeSectionHeading("Languages");
     w.writeLines(
-      languages.map((l) => `${l.language.trim()} (${l.cefr})`).join("  •  "),
+      languages
+        .map((l) => `${(l.language ?? "").trim()}${l.cefr ? ` (${l.cefr})` : ""}`)
+        .join("  •  "),
       { fontSize: 10.5 },
     );
   }
 
-  const additional = cv.additional.map(formatAdditionalEntry).filter((item): item is { header: string; detail?: string } => item !== null);
+  const additional = (Array.isArray(cv?.additional) ? cv.additional : [])
+    .map((entry) => (entry ? formatAdditionalEntry(entry) : null))
+    .filter((item): item is { header: string; detail?: string } => item !== null);
   if (additional.length > 0) {
     w.writeSectionHeading("Additional");
     additional.forEach((item, idx) => {
@@ -202,14 +223,17 @@ export function exportCvToPdf(cv: CvContent, fileName?: string): void {
  * Used by both P3 (Letter Assistant) and P4 (Workspace).
  */
 export function exportTextToPdf(title: string, text: string): void {
+  const safeText = typeof text === "string" ? text : "";
+  if (!safeText.trim()) return;
+
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const w = createWriter(doc);
 
-  const heading = title.trim() || "Document";
+  const heading = (title ?? "").trim() || "Document";
   w.writeLines(heading, { fontSize: 16, bold: true, color: [15, 23, 42], lineHeight: 22 });
   w.addGap(10);
 
-  const paragraphs = text.replace(/\r\n/g, "\n").split("\n");
+  const paragraphs = safeText.replace(/\r\n/g, "\n").split("\n");
   for (const para of paragraphs) {
     if (!para.trim()) {
       w.addGap(10);

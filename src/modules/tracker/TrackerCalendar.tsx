@@ -28,13 +28,25 @@ function toLocalDateKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-function parseYmdLocal(ymd: string): Date {
+function parseYmdLocal(ymd: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
   const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, (m || 1) - 1, d || 1);
+  const date = new Date(y, m - 1, d);
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getFullYear() !== y ||
+    date.getMonth() !== m - 1 ||
+    date.getDate() !== d
+  ) {
+    return null;
+  }
+  return date;
 }
 
 function formatReadableDate(ymd: string): string {
-  return parseYmdLocal(ymd).toLocaleDateString("en-US", {
+  const parsed = parseYmdLocal(ymd);
+  if (!parsed) return ymd;
+  return parsed.toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -60,7 +72,8 @@ export function TrackerCalendar({
 
     for (const app of applications) {
       if (!app.deadline) continue;
-      const dateKey = app.deadline.slice(0, 10);
+      const dateKey = app.deadline.trim().slice(0, 10);
+      if (!parseYmdLocal(dateKey)) continue;
       items.push({
         id: `cal-deadline-${app.id}`,
         kind: "deadline",
@@ -104,7 +117,8 @@ export function TrackerCalendar({
     () =>
       scheduleItems
         .filter((item) => item.kind === "deadline")
-        .map((item) => parseYmdLocal(item.dateKey)),
+        .map((item) => parseYmdLocal(item.dateKey))
+        .filter((d): d is Date => d !== null),
     [scheduleItems],
   );
 
@@ -112,7 +126,8 @@ export function TrackerCalendar({
     () =>
       scheduleItems
         .filter((item) => item.kind === "event")
-        .map((item) => parseYmdLocal(item.dateKey)),
+        .map((item) => parseYmdLocal(item.dateKey))
+        .filter((d): d is Date => d !== null),
     [scheduleItems],
   );
 
@@ -202,6 +217,13 @@ export function TrackerCalendar({
                 selectedDateKey
                   ? "Pick another highlighted date on the calendar or click 'Show all dates'."
                   : "Add deadlines or interviews to your tracked applications to see them here."
+              }
+              action={
+                selectedDateKey ? (
+                  <Button type="button" variant="secondary" onClick={() => setSelectedDay(undefined)}>
+                    Show all dates
+                  </Button>
+                ) : undefined
               }
             />
           ) : (

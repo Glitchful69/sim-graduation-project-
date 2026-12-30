@@ -13,7 +13,7 @@ function formatRange(start?: string, end?: string): string {
 }
 
 function renderAdditional(entry: CvAdditionalEntry, idx: number) {
-  const label = CV_ADDITIONAL_TYPE_LABELS[entry.type];
+  const label = CV_ADDITIONAL_TYPE_LABELS[entry.type] ?? "Other";
   if (entry.type === "reference") {
     const name = entry.name?.trim();
     const role = entry.role?.trim();
@@ -49,22 +49,31 @@ function renderAdditional(entry: CvAdditionalEntry, idx: number) {
  * Single text-only CV template (no photo). Empty sections are omitted.
  */
 export function CvPreview({ cv }: { cv: CvContent }) {
-  const name = cv.personal.full_name.trim() || "Your Name";
-  const contact = [cv.personal.email, cv.personal.phone, cv.personal.location]
-    .map((v) => v?.trim())
+  const personal = cv?.personal;
+  const name = (personal?.full_name ?? "").trim() || "Your Name";
+  const contact = [personal?.email, personal?.phone, personal?.location]
+    .map((v) => (typeof v === "string" ? v.trim() : ""))
     .filter(Boolean);
-  const summary = cv.personal.summary?.trim();
+  const summary = (personal?.summary ?? "").trim();
 
-  const experience = cv.experience.filter(
-    (e) => e.title.trim() || e.organization.trim() || e.description?.trim(),
+  const experience = (Array.isArray(cv?.experience) ? cv.experience : []).filter(
+    (e) =>
+      Boolean(e) &&
+      ((e.title ?? "").trim() || (e.organization ?? "").trim() || (e.description ?? "").trim()),
   );
-  const education = cv.education.filter(
-    (e) => e.institution.trim() || e.degree.trim() || e.details?.trim(),
+  const education = (Array.isArray(cv?.education) ? cv.education : []).filter(
+    (e) =>
+      Boolean(e) &&
+      ((e.institution ?? "").trim() || (e.degree ?? "").trim() || (e.details ?? "").trim()),
   );
-  const skills = cv.skills.map((s) => s.trim()).filter(Boolean);
-  const languages = cv.languages.filter((l) => l.language.trim());
-  const additional = cv.additional
-    .map((entry, idx) => renderAdditional(entry, idx))
+  const skills = (Array.isArray(cv?.skills) ? cv.skills : [])
+    .map((s) => (typeof s === "string" ? s.trim() : ""))
+    .filter(Boolean);
+  const languages = (Array.isArray(cv?.languages) ? cv.languages : []).filter(
+    (l) => Boolean(l) && (l.language ?? "").trim(),
+  );
+  const additional = (Array.isArray(cv?.additional) ? cv.additional : [])
+    .map((entry, idx) => (entry ? renderAdditional(entry, idx) : null))
     .filter(Boolean);
 
   return (
@@ -101,7 +110,7 @@ export function CvPreview({ cv }: { cv: CvContent }) {
                   <div key={idx}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">
-                        {[exp.title.trim(), exp.organization.trim()].filter(Boolean).join(" — ")}
+                        {[(exp.title ?? "").trim(), (exp.organization ?? "").trim()].filter(Boolean).join(" — ")}
                       </p>
                       {range && <span className="text-xs text-slate-500">{range}</span>}
                     </div>
@@ -129,7 +138,7 @@ export function CvPreview({ cv }: { cv: CvContent }) {
                   <div key={idx}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">
-                        {[edu.degree.trim(), edu.institution.trim()].filter(Boolean).join(" — ")}
+                        {[(edu.degree ?? "").trim(), (edu.institution ?? "").trim()].filter(Boolean).join(" — ")}
                       </p>
                       {range && <span className="text-xs text-slate-500">{range}</span>}
                     </div>
@@ -160,7 +169,9 @@ export function CvPreview({ cv }: { cv: CvContent }) {
               Languages
             </h3>
             <p className="mt-2 text-sm text-slate-700">
-              {languages.map((l) => `${l.language.trim()} (${l.cefr})`).join("  •  ")}
+              {languages
+                .map((l) => `${(l.language ?? "").trim()}${l.cefr ? ` (${l.cefr})` : ""}`)
+                .join("  •  ")}
             </p>
           </section>
         )}

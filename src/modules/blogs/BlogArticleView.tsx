@@ -201,7 +201,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
                 </a>
               )}
               <Link
-                href="/compatibility"
+                href={opportunity ? `/compatibility/${opportunity.id}` : "/compatibility"}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700"
               >
                 <Compass size={15} /> Check compatibility
@@ -212,7 +212,7 @@ export function BlogArticleView({ slug }: { slug: string }) {
       )}
 
       {/* Sources */}
-      {blog.sources.length > 0 && (
+      {Array.isArray(blog.sources) && blog.sources.length > 0 && (
         <section className="mt-10 border-t border-slate-200 pt-6">
           <h2 className="text-base font-semibold text-slate-900">Sources &amp; Further Reading</h2>
           <ul className="mt-3 space-y-2">

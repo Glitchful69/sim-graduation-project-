@@ -1,5 +1,9 @@
-// OWNER: P4. Local adapter for P3's checkRequiredDocuments(@/lib/p3/eligibility).
-import { DOC_TYPE_LABELS, type DocType } from "@/lib/enums";
+// OWNER: P4. Workspace adapter delegating to P3's checkRequiredDocuments(@/lib/p3/eligibility).
+import type { DocType } from "@/lib/enums";
+import {
+  checkRequiredDocuments as checkRequiredDocumentsCore,
+  docTypeLabel,
+} from "@/lib/p3/eligibility";
 import type { Document } from "@/types";
 
 export interface RequiredDocumentCheckItem {
@@ -16,31 +20,27 @@ export interface RequiredDocumentsCheckSummary {
   isComplete: boolean;
 }
 
-/**
- * TODO(P3): Replace this local stub with:
- *   import { checkRequiredDocuments } from "@/lib/p3/eligibility";
- * once Person 3 ships src/lib/p3/eligibility.ts.
- */
 export function checkRequiredDocuments(
   requiredDocuments: DocType[],
   packageDocuments: Document[],
 ): RequiredDocumentsCheckSummary {
-  const uniqueRequired = Array.from(new Set(requiredDocuments));
-  const items: RequiredDocumentCheckItem[] = uniqueRequired.map((docType) => {
-    const matchingDocs = packageDocuments.filter((d) => d.doc_type === docType);
-    return {
-      docType,
-      label: DOC_TYPE_LABELS[docType],
-      present: matchingDocs.length > 0,
-      matchingDocs,
-    };
-  });
+  const safeRequired = Array.isArray(requiredDocuments) ? requiredDocuments : [];
+  const safeDocs = Array.isArray(packageDocuments) ? packageDocuments : [];
+  const { present, missing } = checkRequiredDocumentsCore(safeRequired, safeDocs);
+  const presentSet = new Set(present);
+  const uniqueRequired = Array.from(new Set(safeRequired));
 
-  const presentCount = items.filter((item) => item.present).length;
+  const items: RequiredDocumentCheckItem[] = uniqueRequired.map((docType) => ({
+    docType,
+    label: docTypeLabel(docType),
+    present: presentSet.has(docType),
+    matchingDocs: safeDocs.filter((d) => d.doc_type === docType),
+  }));
+
   return {
     items,
-    presentCount,
+    presentCount: present.length,
     totalCount: items.length,
-    isComplete: items.length > 0 && presentCount === items.length,
+    isComplete: items.length > 0 && missing.length === 0,
   };
 }

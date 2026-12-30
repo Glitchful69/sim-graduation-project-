@@ -16,10 +16,35 @@ export interface ReminderItem {
 
 const CLOSED_STATUSES = new Set(["accepted", "rejected", "withdrawn"]);
 
-function dayDiffFromToday(isoDateOrTimestamp: string, today: string): number {
-  const targetDay = isoDateOrTimestamp.slice(0, 10);
+function toLocalYmd(value: string): string | null {
+  const trimmed = value.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const [y, m, d] = trimmed.split("-").map(Number);
+    const check = new Date(Date.UTC(y, m - 1, d));
+    if (
+      Number.isNaN(check.getTime()) ||
+      check.getUTCFullYear() !== y ||
+      check.getUTCMonth() !== m - 1 ||
+      check.getUTCDate() !== d
+    ) {
+      return null;
+    }
+    return trimmed;
+  }
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return null;
+  const y = parsed.getFullYear();
+  const m = String(parsed.getMonth() + 1).padStart(2, "0");
+  const d = String(parsed.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function dayDiffFromToday(isoDateOrTimestamp: string, today: string): number | null {
+  const targetDay = toLocalYmd(isoDateOrTimestamp);
+  if (!targetDay) return null;
   const a = new Date(`${today}T00:00:00Z`).getTime();
   const b = new Date(`${targetDay}T00:00:00Z`).getTime();
+  if (Number.isNaN(a) || Number.isNaN(b)) return null;
   return Math.round((b - a) / (1000 * 60 * 60 * 24));
 }
 
@@ -35,7 +60,7 @@ export function selectDueWithin7Days(
   for (const app of applications) {
     if (!app.deadline || CLOSED_STATUSES.has(app.status)) continue;
     const diff = dayDiffFromToday(app.deadline, today);
-    if (diff >= 0 && diff <= windowDays) {
+    if (diff !== null && diff >= 0 && diff <= windowDays) {
       items.push({
         id: `deadline-${app.id}`,
         kind: "deadline",
@@ -50,7 +75,7 @@ export function selectDueWithin7Days(
 
   for (const ev of events) {
     const diff = dayDiffFromToday(ev.event_at, today);
-    if (diff >= 0 && diff <= windowDays) {
+    if (diff !== null && diff >= 0 && diff <= windowDays) {
       const parentApp = appById.get(ev.application_id);
       items.push({
         id: `event-${ev.id}`,
@@ -67,7 +92,9 @@ export function selectDueWithin7Days(
     }
   }
 
-  return items.sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+  return items.sort(
+    (a, b) => a.daysRemaining - b.daysRemaining || a.dueAt.localeCompare(b.dueAt),
+  );
 }
 
 export const selectDueWithinSevenDays = selectDueWithin7Days;

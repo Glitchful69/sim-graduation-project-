@@ -33,6 +33,8 @@ export function LetterResult({
   onChange: (text: string) => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exportTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 
@@ -44,7 +46,15 @@ export function LetterResult({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedState | null>(null);
   const [exporting, setExporting] = useState(false);
+  const [exported, setExported] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (exportTimerRef.current) clearTimeout(exportTimerRef.current);
+    };
+  }, []);
 
   const loadPackages = useCallback(async () => {
     setPackages(null);
@@ -77,7 +87,8 @@ export function LetterResult({
       }
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   const save = async () => {
@@ -101,13 +112,16 @@ export function LetterResult({
     }
   };
 
-  const exportPdf = async () => {
-    if (!upToDate) return;
+  const exportPdf = () => {
+    if (!upToDate || !text.trim()) return;
     setExporting(true);
     setExportError(null);
+    setExported(false);
     try {
-      const safeName = title.trim().replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-") || "motivation-letter";
-      await exportTextToPdf(text, `${safeName}.pdf`);
+      exportTextToPdf(title.trim() || "Motivation letter", text);
+      setExported(true);
+      if (exportTimerRef.current) clearTimeout(exportTimerRef.current);
+      exportTimerRef.current = setTimeout(() => setExported(false), 2500);
     } catch (err) {
       setExportError(errorMessage(err, "PDF export failed. Please try again."));
     } finally {
@@ -203,8 +217,9 @@ export function LetterResult({
             {saving ? <Spinner className="h-4 w-4 border-white/40 border-t-white" /> : <Save size={15} />}
             {saved ? (upToDate ? "Saved" : "Save changes") : "Save to package"}
           </Button>
-          <Button type="button" variant="secondary" onClick={exportPdf} disabled={!upToDate || exporting}>
-            <FileDown size={15} /> {exporting ? "Exporting…" : "Export PDF"}
+          <Button type="button" variant="secondary" onClick={exportPdf} disabled={!upToDate || !text.trim() || exporting}>
+            {exported ? <Check size={15} /> : <FileDown size={15} />}{" "}
+            {exporting ? "Exporting…" : exported ? "PDF downloaded" : "Export PDF"}
           </Button>
           {saved && !upToDate && <span className="text-xs text-amber-700">You have unsaved changes. Save them to export.</span>}
           {upToDate && (
