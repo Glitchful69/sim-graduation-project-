@@ -32,10 +32,10 @@ export const BLOGS: Blog[] = [
     category: "Scholarship Tips",
     author: "Dr. Amira El-Sayed",
     published_at: "2026-12-05",
-    opportunity_id: "00000000-0000-4000-8000-000000000001",
+    opportunity_id: "00000000-0000-4000-8000-000000000003",
     created_at: CREATED,
     sources: [
-      { label: "Orion Foundation — Global Excellence Master's Scholarship", url: "https://example.org/orion-excellence" },
+      { label: "Swedish Institute — SI Scholarship for Global Professionals", url: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/" },
       { label: "DAAD Study & Scholarship Planning Guide", url: "https://www.daad.de/en/" },
     ],
     content: `## Why Starting Early Changes Everything
@@ -111,10 +111,10 @@ Checking these rules up front saves your energy for opportunities where you genu
     category: "CV Writing",
     author: "Lina Haddad",
     published_at: "2026-12-01",
-    opportunity_id: "00000000-0000-4000-8000-000000000003",
+    opportunity_id: "00000000-0000-4000-8000-000000000020",
     created_at: CREATED,
     sources: [
-      { label: "Helix Labs — Software Engineering Summer Internship", url: "https://example.org/helix-swe-intern" },
+      { label: "Google — Google Student Internships", url: "https://www.google.com/about/careers/applications/jobs/results/95046224276529862-software-engineering-intern-summer-2027" },
       { label: "ACM Career & Technical Resume Advice", url: "https://www.acm.org/" },
     ],
     content: `## Keep It Scannable in Under 30 Seconds
@@ -215,10 +215,9 @@ Instead of writing "I am a dedicated leader and fast learner," describe a moment
     category: "Motivation Letters",
     author: "Tariq Mansour",
     published_at: "2026-12-03",
-    opportunity_id: "00000000-0000-4000-8000-000000000009",
+    opportunity_id: null,
     created_at: CREATED,
     sources: [
-      { label: "Northwind Analytics — Data Science Internship", url: "https://example.org/northwind-ds" },
       { label: "CRISP-DM Data Science Project Lifecycle", url: "https://www.datascience-pm.com/" },
     ],
     content: `## What Data Teams Look For Beyond Buzzwords
@@ -235,7 +234,7 @@ When describing an academic or internship project in your letter, walk briefly t
 
 ## Connect Domain Curiosity With Technical Craft
 
-Organizations like Northwind Analytics value interns who pair SQL and Python fluency with genuine curiosity about the problem domain—whether healthcare, education, climate, or finance. Close your letter by naming the skills you hope to sharpen during the internship and the energy you will bring to collaborative code and model reviews.`,
+Analytics and data science teams value interns who pair SQL and Python fluency with genuine curiosity about the problem domain—whether healthcare, education, climate, or finance. Close your letter by naming the skills you hope to sharpen during the internship and the energy you will bring to collaborative code and model reviews.`,
   },
   {
     id: "10000000-0000-4000-8000-000000000007",
