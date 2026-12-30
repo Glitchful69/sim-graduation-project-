@@ -128,6 +128,70 @@ const PRINCIPLES: { title: string; description: string; icon: LucideIcon }[] = [
   },
 ];
 
+type TeamMember = {
+  name: string;
+  role: string;
+  contribution: string;
+  photo: string;
+  github?: string;
+  linkedin?: string;
+};
+
+const TEAM: TeamMember[] = [
+  {
+    name: "Mohammed Ishnaybu",
+    role: "Developer",
+    contribution:
+      "Built the compatibility check, the letter assistant and AI review, and redesigned the landing page.",
+    photo: "/team/mohammed-ishnaybu.jpg",
+    github: "https://github.com/Alhoony",
+    linkedin: "https://www.linkedin.com/in/mohammed-ishnaybu-189975298/",
+  },
+  {
+    name: "Abdurrahman Bereket",
+    role: "Developer",
+    contribution: "Built the profile, dashboard and blog pages, and connected the tracker to the database.",
+    photo: "/team/abdurrahman-bereket.jpg",
+    github: "https://github.com/Abdurrahman-Barakat",
+    linkedin: "https://www.linkedin.com/in/abdurrahman-bereket-b76859250/",
+  },
+  {
+    name: "Abdullah Bereket",
+    role: "Developer",
+    contribution: "Built My Applications, the CV builder and the application tracker.",
+    photo: "/team/abdullah-bereket.jpg",
+    github: "https://github.com/AbdullahBereket",
+    linkedin: "https://www.linkedin.com/in/abdullah-bereket-971bba269/",
+  },
+  {
+    name: "Anas Hlal",
+    role: "Developer",
+    contribution:
+      "Connected the app to the database, made the AI and PDF features more reliable, and reviewed and merged the team's work.",
+    photo: "/team/anas-hlal.jpg",
+    github: "https://github.com/Glitchful69",
+  },
+];
+
+function GithubIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
+const SOCIAL_LINK =
+  "inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+
 const TIER_PREVIEW = [
   { tier: "eligible", tone: "green" },
   { tier: "needs_info", tone: "amber" },
@@ -268,6 +332,52 @@ export function LandingView() {
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-14">
+          <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Meet the team</h3>
+          <p className="mt-2 text-base text-slate-600">The four students who designed and built SIMS.</p>
+
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM.map(({ name, role, contribution, photo, github, linkedin }) => (
+              <li key={name}>
+                <Card className="flex h-full flex-col items-center p-6 text-center">
+                  <div className="relative h-24 w-24 overflow-hidden rounded-full border border-slate-200 bg-slate-100">
+                    <Image src={photo} alt={`Photo of ${name}`} fill sizes="96px" className="object-cover" />
+                  </div>
+                  <h4 className="mt-4 text-base font-semibold text-slate-900">{name}</h4>
+                  <p className="text-sm font-medium text-indigo-700">{role}</p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{contribution}</p>
+                  {(github || linkedin) && (
+                    <div className="mt-4 flex items-center gap-1">
+                      {github && (
+                        <a
+                          href={github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${name} on GitHub`}
+                          className={SOCIAL_LINK}
+                        >
+                          <GithubIcon />
+                        </a>
+                      )}
+                      {linkedin && (
+                        <a
+                          href={linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${name} on LinkedIn`}
+                          className={SOCIAL_LINK}
+                        >
+                          <LinkedinIcon />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </Card>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
