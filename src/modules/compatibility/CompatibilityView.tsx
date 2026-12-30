@@ -18,15 +18,27 @@ import {
   type Tier,
 } from "@/lib/enums";
 import { computeProfileCompleteness } from "@/modules/profile/completeness";
+import { isExpired } from "@/lib/p3/eligibility";
+import { cn, todayISO } from "@/lib/utils";
 import { listOpportunities } from "@/repos/opportunities";
 import { getProfile } from "@/repos/profile";
 import { listSaved } from "@/repos/saved";
 import type { CompatibilityResult, Opportunity, Profile } from "@/types";
 import { getCompatibilityResults } from "./api";
 import { useRefreshOnFocus, useSavedToggle } from "./hooks";
-import { BookmarkButton, DeadlineText, ErrorNotice, errorMessage, LoadingBlock, TIER_TONES, TierBadge } from "./ui";
+import {
+  BookmarkButton,
+  DeadlineStatusBadge,
+  DeadlineText,
+  ErrorNotice,
+  errorMessage,
+  LoadingBlock,
+  TIER_TONES,
+  TierBadge,
+} from "./ui";
 
 type SortKey = "default" | "deadline" | "newest";
+type DeadlineFilter = "all" | "open" | "expired";
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "default", label: "Tier, then nearest deadline" },
   { value: "deadline", label: "Nearest deadline" },
@@ -38,8 +50,9 @@ interface Filters {
   level: TargetLevel | "";
   field: Field | "";
   tier: Tier | "";
+  deadline: DeadlineFilter;
 }
-const NO_FILTERS: Filters = { type: "", level: "", field: "", tier: "" };
+const NO_FILTERS: Filters = { type: "", level: "", field: "", tier: "", deadline: "all" };
 
 interface Row {
   opp: Opportunity;
@@ -101,29 +114,44 @@ export function CompatibilityView() {
     });
   }, [profile, opportunities]);
 
+  const today = todayISO();
+
   const tierCounts = useMemo(() => {
     const counts: Record<Tier, number> = { eligible: 0, needs_info: 0, not_compatible: 0 };
     rows.forEach((r) => counts[r.result.tier]++);
     return counts;
   }, [rows]);
 
+  const deadlineCounts = useMemo(() => {
+    let open = 0;
+    let expired = 0;
+    for (const r of rows) {
+      if (isExpired(r.opp, today)) expired++;
+      else open++;
+    }
+    return { all: rows.length, open, expired };
+  }, [rows, today]);
+
   const visible = useMemo(() => {
-    const list = rows.filter(
-      ({ opp, result }) =>
-        (!filters.type || opp.type === filters.type) &&
-        (!filters.level || opp.academic_level === filters.level) &&
-        (!filters.field || opp.field === filters.field) &&
-        (!filters.tier || result.tier === filters.tier),
-    );
+    const list = rows.filter(({ opp, result }) => {
+      if (filters.type && opp.type !== filters.type) return false;
+      if (filters.level && opp.academic_level !== filters.level) return false;
+      if (filters.field && opp.field !== filters.field) return false;
+      if (filters.tier && result.tier !== filters.tier) return false;
+      if (filters.deadline === "open" && isExpired(opp, today)) return false;
+      if (filters.deadline === "expired" && !isExpired(opp, today)) return false;
+      return true;
+    });
     if (sort === "deadline") list.sort((a, b) => a.opp.deadline.localeCompare(b.opp.deadline));
     if (sort === "newest") {
       list.sort((a, b) => b.opp.created_at.localeCompare(a.opp.created_at) || a.opp.deadline.localeCompare(b.opp.deadline));
     }
     return list;
-  }, [rows, filters, sort]);
+  }, [rows, filters, sort, today]);
 
   const completeness = useMemo(() => computeProfileCompleteness(profile), [profile]);
-  const filtersActive = Object.values(filters).some(Boolean);
+  const filtersActive =
+    Boolean(filters.type || filters.level || filters.field || filters.tier) || filters.deadline !== "all";
   const setFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => setFilters((f) => ({ ...f, [key]: value }));
 
   if (loading) return <LoadingBlock label="Checking your compatibility…" />;
@@ -205,21 +233,50 @@ export function CompatibilityView() {
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-            <span>
-              Showing {visible.length} of {rows.length} {rows.length === 1 ? "opportunity" : "opportunities"}
-            </span>
-            {TIERS.map((t) => (
-              <Badge key={t} tone={TIER_TONES[t]}>
-                {tierCounts[t]} {TIER_LABELS[t]}
-              </Badge>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by deadline status">
+              {(
+                [
+                  { value: "all", label: `All (${deadlineCounts.all})` },
+                  { value: "open", label: `Open Only (${deadlineCounts.open})` },
+                  { value: "expired", label: `Past Deadline (${deadlineCounts.expired})` },
+                ] as const
+              ).map((tab) => {
+                const active = filters.deadline === tab.value;
+                return (
+                  <button
+                    key={tab.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter("deadline", tab.value)}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                      active
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
           {filtersActive && (
             <Button type="button" variant="ghost" onClick={() => setFilters(NO_FILTERS)}>
               <RotateCcw size={15} /> Clear filters
             </Button>
           )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <span>
+            Showing {visible.length} of {rows.length} {rows.length === 1 ? "opportunity" : "opportunities"}
+          </span>
+          {TIERS.map((t) => (
+            <Badge key={t} tone={TIER_TONES[t]}>
+              {tierCounts[t]} {TIER_LABELS[t]}
+            </Badge>
+          ))}
         </div>
       </Card>
 
@@ -250,6 +307,7 @@ export function CompatibilityView() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <TierBadge tier={result.tier} />
+                      <DeadlineStatusBadge deadline={opp.deadline} />
                       <Badge>{OPPORTUNITY_TYPE_LABELS[opp.type]}</Badge>
                     </div>
                     <BookmarkButton

@@ -35,6 +35,7 @@ function QuestionField({
   question,
   value,
   error,
+  disabled,
   onChange,
   children,
 }: {
@@ -42,6 +43,7 @@ function QuestionField({
   question: LetterQuestion;
   value: string;
   error?: boolean;
+  disabled?: boolean;
   onChange: (v: string) => void;
   children?: React.ReactNode;
 }) {
@@ -64,9 +66,10 @@ function QuestionField({
         value={value}
         maxLength={MAX_ANSWER_CHARS}
         rows={3}
+        disabled={disabled}
         aria-invalid={error || undefined}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(textareaClass, error && "border-red-500")}
+        className={cn(textareaClass, error && "border-red-500", "disabled:bg-slate-50 disabled:text-slate-500")}
       />
       {error && <p className="text-xs text-red-600">Please answer this question.</p>}
       {children}
@@ -125,6 +128,7 @@ export function LetterAssistant() {
   const missing = requiredKeys(field).filter((k) => !allAnswers[k].trim());
 
   const generate = async () => {
+    if (generating) return;
     setShowErrors(true);
     if (missing.length) {
       document.getElementById(`letter-${missing[0]}`)?.focus();
@@ -194,6 +198,7 @@ export function LetterAssistant() {
               question={q}
               value={general[q.key as GeneralKey]}
               error={showErrors && missing.includes(q.key)}
+              disabled={generating}
               onChange={(v) => setGeneral((g) => ({ ...g, [q.key]: v }))}
             >
               {q.key === "q5" && (
@@ -202,6 +207,7 @@ export function LetterAssistant() {
                     <input
                       type="checkbox"
                       checked={abroadOn}
+                      disabled={generating}
                       onChange={(e) => setAbroadOn(e.target.checked)}
                       className="h-4 w-4 rounded border-slate-300 text-indigo-600"
                     />
@@ -217,9 +223,10 @@ export function LetterAssistant() {
                         value={abroad}
                         maxLength={MAX_ANSWER_CHARS}
                         rows={2}
+                        disabled={generating}
                         placeholder={ABROAD_SUB_PROMPT.placeholder}
                         onChange={(e) => setAbroad(e.target.value)}
-                        className={textareaClass}
+                        className={cn(textareaClass, "disabled:bg-slate-50 disabled:text-slate-500")}
                       />
                     </>
                   )}
@@ -238,6 +245,7 @@ export function LetterAssistant() {
               question={q}
               value={fieldAnswers[q.key as FieldKey]}
               error={showErrors && missing.includes(q.key)}
+              disabled={generating}
               onChange={(v) => setByField((b) => ({ ...b, [field]: { ...fieldAnswers, [q.key]: v } }))}
             />
           ))}
@@ -252,9 +260,10 @@ export function LetterAssistant() {
             value={freeText}
             maxLength={MAX_ANSWER_CHARS}
             rows={3}
+            disabled={generating}
             placeholder={FREE_TEXT_PROMPT.placeholder}
             onChange={(e) => setFreeText(e.target.value)}
-            className={textareaClass}
+            className={cn(textareaClass, "disabled:bg-slate-50 disabled:text-slate-500")}
           />
         </section>
 

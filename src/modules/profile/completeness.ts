@@ -49,7 +49,9 @@ export function computeProfileCompleteness(profile: Profile | null): ProfileComp
     profile.grade_scale !== null &&
     Number.isFinite(profile.grade_avg) &&
     Number.isFinite(profile.grade_scale) &&
-    profile.grade_scale > 0;
+    profile.grade_scale > 0 &&
+    profile.grade_avg >= 0 &&
+    profile.grade_avg <= profile.grade_scale;
 
   if (!hasNationality) missingRequired.push("Nationality");
   if (!hasCurrentLevel) missingRequired.push("Current education level");
@@ -57,11 +59,17 @@ export function computeProfileCompleteness(profile: Profile | null): ProfileComp
   if (!hasIntendedField) missingRequired.push("Intended field of study");
   if (!hasGrades) missingRequired.push("Grade average & scale");
 
-  const hasLanguages = profile.languages.length > 0;
-  const hasSkills = profile.skills.length > 0;
-  const hasExperiences = profile.experiences.length > 0;
+  const hasLanguages =
+    Array.isArray(profile.languages) && profile.languages.some((l) => Boolean(l?.language?.trim()));
+  const hasSkills =
+    Array.isArray(profile.skills) && profile.skills.some((s) => typeof s === "string" && Boolean(s.trim()));
+  const hasExperiences =
+    Array.isArray(profile.experiences) &&
+    profile.experiences.some((e) => Boolean(e?.title?.trim() || e?.organization?.trim()));
   const hasObjective = Boolean(profile.career_objective?.trim());
-  const hasCountries = profile.preferred_countries.length > 0;
+  const hasCountries =
+    Array.isArray(profile.preferred_countries) &&
+    profile.preferred_countries.some((c) => typeof c === "string" && Boolean(c.trim()));
 
   if (!hasLanguages) missingOptional.push("Languages");
   if (!hasSkills) missingOptional.push("Skills");

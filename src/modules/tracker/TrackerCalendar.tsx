@@ -164,30 +164,34 @@ export function TrackerCalendar({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Month Calendar */}
-        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
-          <DayPicker
-            mode="single"
-            month={month}
-            onMonthChange={setMonth}
-            selected={selectedDay}
-            onSelect={setSelectedDay}
-            modifiers={{
-              deadline: deadlineDates,
-              event: eventDates,
-            }}
-            modifiersStyles={{
-              deadline: {
-                backgroundColor: "#fef3c7",
-                color: "#92400e",
-                fontWeight: 700,
-              },
-              event: {
-                backgroundColor: "#e0e7ff",
-                color: "#3730a3",
-                fontWeight: 700,
-              },
-            }}
-          />
+        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4 lg:col-span-5">
+          <div className="w-full overflow-x-auto">
+            <div className="mx-auto w-fit">
+              <DayPicker
+                mode="single"
+                month={month}
+                onMonthChange={setMonth}
+                selected={selectedDay}
+                onSelect={setSelectedDay}
+                modifiers={{
+                  deadline: deadlineDates,
+                  event: eventDates,
+                }}
+                modifiersStyles={{
+                  deadline: {
+                    backgroundColor: "#fef3c7",
+                    color: "#92400e",
+                    fontWeight: 700,
+                  },
+                  event: {
+                    backgroundColor: "#e0e7ff",
+                    color: "#3730a3",
+                    fontWeight: 700,
+                  },
+                }}
+              />
+            </div>
+          </div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-full bg-amber-200 ring-1 ring-amber-400" />

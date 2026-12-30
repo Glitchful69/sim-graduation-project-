@@ -329,13 +329,13 @@ export function CvBuilderView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="secondary" onClick={handleNewCv}>
+          <Button type="button" variant="secondary" disabled={saving || deleting} onClick={handleNewCv}>
             <FilePlus2 size={15} /> New CV
           </Button>
           <Button
             type="button"
             variant="secondary"
-            disabled={importing}
+            disabled={importing || saving || deleting}
             onClick={handleImportProfile}
           >
             <UserCheck size={15} /> {importing ? "Importing..." : "Import from profile"}
@@ -343,11 +343,12 @@ export function CvBuilderView() {
           <Button
             type="button"
             variant="secondary"
+            disabled={deleting}
             onClick={() => exportCvToPdf(cv, title)}
           >
             <Download size={15} /> Export PDF
           </Button>
-          <Button type="button" disabled={saving} onClick={handleSave}>
+          <Button type="button" disabled={saving || deleting} onClick={handleSave}>
             {saving ? (
               <Spinner className="h-4 w-4 border-white/40 border-t-white" />
             ) : (
@@ -374,8 +375,9 @@ export function CvBuilderView() {
                   <button
                     key={doc.id}
                     type="button"
+                    disabled={saving || deleting}
                     onClick={() => selectCvDocument(doc)}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition disabled:opacity-50 ${
                       active
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
@@ -859,6 +861,7 @@ export function CvBuilderView() {
                   <Button
                     type="button"
                     variant="ghost"
+                    aria-label={`Remove ${lang.language.trim() || `language #${idx + 1}`}`}
                     className="px-2.5 py-2 text-xs text-red-600"
                     onClick={() =>
                       setCv((prev) => ({
@@ -867,7 +870,7 @@ export function CvBuilderView() {
                       }))
                     }
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={14} aria-hidden />
                   </Button>
                 </div>
               ))}

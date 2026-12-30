@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GraduationCap, Menu, X } from "lucide-react";
 import { PUBLIC_NAV } from "@/lib/nav";
 import { useSession } from "@/modules/auth/useSession";
@@ -11,7 +11,8 @@ import { useSession } from "@/modules/auth/useSession";
 const PRIMARY_LINK =
   "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
 
-const NAV_LINK = "whitespace-nowrap text-slate-600 transition hover:text-slate-900";
+const NAV_LINK =
+  "whitespace-nowrap rounded-md text-slate-600 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
 
 // Landing-page sections, then the shared public nav (minus "Log in", which sits with the auth actions).
 const SITE_NAV = [
@@ -24,7 +25,11 @@ const SITE_NAV = [
 
 function Logo() {
   return (
-    <Link href="/#home" className="inline-flex shrink-0 items-center gap-2" aria-label="SIMS home">
+    <Link
+      href="/#home"
+      className="inline-flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+      aria-label="SIMS home"
+    >
       <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
         <GraduationCap size={18} aria-hidden="true" />
       </span>
@@ -37,13 +42,19 @@ export function PublicShell({ children }: { children: ReactNode }) {
   const { user, loading } = useSession();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const year = new Date().getFullYear();
 
   // Close the mobile menu on navigation and on Escape.
   useEffect(() => setMenuOpen(false), [pathname]);
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
@@ -51,7 +62,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
   const isActive = (href: string) => !href.startsWith("/#") && pathname.startsWith(href);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 font-sans text-slate-900">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-indigo-700 focus:shadow-lg"
@@ -69,7 +80,11 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={isActive(item.href) ? "whitespace-nowrap text-indigo-700" : NAV_LINK}
+                className={
+                  isActive(item.href)
+                    ? "whitespace-nowrap rounded-md text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                    : NAV_LINK
+                }
               >
                 {item.label}
               </Link>
@@ -101,12 +116,13 @@ export function PublicShell({ children }: { children: ReactNode }) {
             </div>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition hover:bg-slate-100 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 lg:hidden"
             >
               {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
@@ -122,7 +138,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2.5 transition hover:bg-slate-50 ${
+                  className={`rounded-lg px-3 py-2.5 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isActive(item.href) ? "text-indigo-700" : "text-slate-700"
                   }`}
                 >
@@ -140,7 +156,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                       <Link
                         href="/login"
                         onClick={() => setMenuOpen(false)}
-                        className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-slate-800 transition hover:bg-slate-50"
+                        className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
                       >
                         Log in
                       </Link>

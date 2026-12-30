@@ -17,6 +17,7 @@ import { useRefreshOnFocus, useSavedToggle } from "./hooks";
 import { RequiredDocumentsCheck } from "./RequiredDocumentsCheck";
 import {
   BookmarkButton,
+  DeadlineStatusBadge,
   DeadlineText,
   ErrorNotice,
   errorMessage,
@@ -103,6 +104,7 @@ export function OpportunityDetail({ id }: { id: string }) {
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <TierBadge tier={result.tier} />
+              <DeadlineStatusBadge deadline={opportunity.deadline} />
               <Badge>{OPPORTUNITY_TYPE_LABELS[opportunity.type]}</Badge>
               <Badge tone="blue">{TARGET_LEVEL_LABELS[opportunity.academic_level]}</Badge>
               <Badge>{FIELD_LABELS[opportunity.field]}</Badge>
@@ -123,14 +125,16 @@ export function OpportunityDetail({ id }: { id: string }) {
             >
               <ScrollText size={15} /> Generate Specialized Letter
             </Link>
-            <a
-              href={opportunity.official_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Official page <ExternalLink size={15} />
-            </a>
+            {opportunity.official_url && (
+              <a
+                href={opportunity.official_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              >
+                Official page <ExternalLink size={15} />
+              </a>
+            )}
           </div>
         </div>
         {saved.error && <ErrorNotice title={saved.error} />}

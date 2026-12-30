@@ -18,7 +18,7 @@ import {
 import { ErrorNotice, errorMessage, LoadingBlock } from "@/modules/compatibility/ui";
 import { listDocuments } from "@/repos/packages";
 import type { Document } from "@/types";
-import { documentReviewText } from "./document-text";
+import { documentReviewText, MIN_REVIEW_CHARS } from "./document-text";
 import { ReviewResultView } from "./ReviewResultView";
 
 const linkClass = "font-medium text-indigo-600 hover:underline";
@@ -50,13 +50,17 @@ export function AiReview() {
   const selected = useMemo(() => documents?.find((d) => d.id === selectedId) ?? null, [documents, selectedId]);
   const reviewable = selected ? isReviewable(selected.doc_type) : false;
   const text = useMemo(() => (selected && reviewable ? documentReviewText(selected) : null), [selected, reviewable]);
-  const willTruncate = (text?.trim().length ?? 0) > MAX_REVIEW_CHARS;
-  const canRun = !!selected && reviewable && !!text && consent && !running;
+  const trimmedLen = text?.trim().length ?? 0;
+  const isTooShort = Boolean(text) && trimmedLen < MIN_REVIEW_CHARS;
+  const willTruncate = trimmedLen > MAX_REVIEW_CHARS;
+  const canRun = !!selected && reviewable && !!text && !isTooShort && consent && !running;
   const shownReview = review && review.docId === selectedId ? review.data : null;
   const shownError = runError && runError.docId === selectedId ? runError.error : null;
 
   const run = async () => {
-    if (!selected || !text || !isReviewable(selected.doc_type)) return;
+    if (running || !selected || !text || text.trim().length < MIN_REVIEW_CHARS || !isReviewable(selected.doc_type)) {
+      return;
+    }
     const docId = selected.id;
     setRunning(true);
     setRunError(null);
@@ -151,18 +155,25 @@ export function AiReview() {
               />
             )}
 
-            {selected && reviewable && text && (
+            {selected && reviewable && isTooShort && (
+              <ErrorNotice
+                title="Not enough text to review"
+                message={`Only ${trimmedLen} ${trimmedLen === 1 ? "character" : "characters"} of readable text were found. Add at least ${MIN_REVIEW_CHARS} characters in the CV Builder, Letter Assistant, or upload a fuller PDF before requesting an AI review.`}
+              />
+            )}
+
+            {selected && reviewable && text && !isTooShort && (
               <>
                 {willTruncate && (
                   <p className="flex items-center gap-1.5 text-xs text-amber-700">
-                    <Info size={14} /> This document is long: only the first {MAX_REVIEW_CHARS.toLocaleString("en-US")}{" "}
-                    characters will be reviewed.
+                    <Info size={14} className="shrink-0" aria-hidden /> This document is long: only the first{" "}
+                    {MAX_REVIEW_CHARS.toLocaleString("en-US")} characters will be reviewed.
                   </p>
                 )}
 
                 <div className="space-y-3 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4">
                   <p className="flex items-center gap-2 font-medium text-slate-900">
-                    <ShieldCheck size={18} className="text-indigo-600" /> Before you send
+                    <ShieldCheck size={18} className="shrink-0 text-indigo-600" aria-hidden /> Before you send
                   </p>
                   <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
                     <li>
@@ -172,15 +183,15 @@ export function AiReview() {
                     <li>The AI is told not to invent facts. It can still make mistakes, so check every suggestion.</li>
                     <li>Feedback is read-only: nothing in your document changes.</li>
                   </ul>
-                  <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                  <label className="flex items-start gap-2 text-sm font-medium text-slate-800">
                     <input
                       type="checkbox"
                       checked={consent}
                       disabled={running}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600"
                     />
-                    I understand and agree to send this document&apos;s text for review.
+                    <span>I understand and agree to send this document&apos;s text for review.</span>
                   </label>
                 </div>
 
@@ -192,10 +203,17 @@ export function AiReview() {
                   />
                 )}
 
-                <Button type="button" onClick={run} disabled={!canRun}>
-                  {running ? <Spinner className="h-4 w-4 border-white/40 border-t-white" /> : <Sparkles size={15} />}
-                  {running ? "Reviewing…" : shownReview ? "Review again" : "Review document"}
-                </Button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button type="button" onClick={run} disabled={!canRun}>
+                    {running ? <Spinner className="h-4 w-4 border-white/40 border-t-white" /> : <Sparkles size={15} />}
+                    {running ? "Reviewing document…" : shownReview ? "Review again" : "Review document"}
+                  </Button>
+                  {running && (
+                    <span role="status" aria-live="polite" className="text-xs text-slate-500">
+                      Analyzing your document. This usually takes a few seconds…
+                    </span>
+                  )}
+                </div>
               </>
             )}
           </Card>

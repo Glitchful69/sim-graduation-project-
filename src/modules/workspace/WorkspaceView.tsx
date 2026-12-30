@@ -577,7 +577,7 @@ export function WorkspaceView() {
                 {/* Attach existing document (e.g., generated CV or letter) */}
                 {attachableDocuments.length > 0 && (
                   <div className="flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4">
-                    <div className="min-w-[240px] flex-1">
+                    <div className="min-w-0 flex-1 sm:min-w-[240px]">
                       <Select
                         label="Attach existing CV, letter, or document"
                         placeholder="Select a saved document..."
@@ -852,7 +852,7 @@ function DocumentRow({
       </div>
 
       {isPreviewOpen && previewText && (
-        <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs whitespace-pre-wrap text-slate-700">
+        <div className="mt-2.5 overflow-x-auto break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs whitespace-pre-wrap text-slate-700">
           {previewText}
         </div>
       )}
