@@ -163,7 +163,359 @@ Only send a status inquiry if the organization''s published decision date has pa
 
 ## Keep Your Pipeline Organized
 
-Record every submission confirmation, interview date, and planned follow-up in one tracker. Seeing your statuses clearly—from *Preparing* to *Submitted*, *Under review*, and *Interview*—prevents duplicate emails and ensures no opportunity slips through the cracks.', '[{"label":"MIT Career Advising — Post-Interview Etiquette","url":"https://capd.mit.edu/"}]'::jsonb, null, '2026-11-10T09:00:00.000Z')
+Record every submission confirmation, interview date, and planned follow-up in one tracker. Seeing your statuses clearly—from *Preparing* to *Submitted*, *Under review*, and *Interview*—prevents duplicate emails and ensures no opportunity slips through the cracks.', '[{"label":"MIT Career Advising — Post-Interview Etiquette","url":"https://capd.mit.edu/"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000009', 'erasmus-mundus-joint-masters-complete-guide', 'Erasmus Mundus Joint Masters (EMJM): Complete Guide for Applicants', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231d4ed8%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EErasmus%20Mundus%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Dr. Amira El-Sayed', '2026-12-29', '## What Makes Erasmus Mundus Unique
+
+Erasmus Mundus Joint Masters (EMJM) are prestigious, integrated international Master''s programmes delivered jointly by a consortium of universities across at least two—and often three or four—European countries. Instead of spending two years at a single campus, students rotate across partner institutions and graduate with a joint or multiple degree.
+
+## Who It Is For
+
+EMJM scholarships are open to **students of all nationalities worldwide** (both EU and non-EU citizens, including applicants from Türkiye) who hold—or are about to complete—a Bachelor''s degree in a relevant discipline. Programmes span computer science, renewable energy, public policy, biotechnology, linguistics, urban studies, and dozens of interdisciplinary niches.
+
+## Funding & Coverage
+
+Selected scholarship holders receive a comprehensive package funded by the European Union:
+
+- **Full tuition fee waiver** across all consortium universities.
+- **Monthly living stipend up to €1,400** for the duration of the programme (typically 12 to 24 months) to cover housing, food, and daily costs.
+- **Travel and installation contribution** plus comprehensive health insurance coverage across mobility countries.
+
+## Key Requirements & Documents
+
+Because each consortium manages its own admissions portal, exact prerequisites vary by track, but almost every programme requests:
+
+1. **Academic CV** (frequently in Europass or clean reverse-chronological format).
+2. **Motivation letter** tailored specifically to the consortium''s mobility tracks and thesis options.
+3. **Official transcripts and Bachelor''s diploma** (or expected graduation certificate if in your final year).
+4. **Two academic or professional recommendation letters**.
+5. **Proof of English proficiency** (typically IELTS Academic 6.5 or TOEFL iBT 90+, though exact thresholds vary by consortium) and **passport copy**.
+
+## Official Timeline Notes
+
+There is **no single central deadline** for Erasmus Mundus. Most consortia open applications between **October and November** and close between **December and February** for autumn entry the following academic year. You may apply to **up to three EMJM programmes** in a single cycle—choose them strategically rather than scattering identical applications.
+
+## Practical Application Tips
+
+- **Map the mobility track in your letter**: Explain why studying Semester 1 in Country A and Semester 2 in Country B uniquely serves your thesis or career goal, rather than describing only one host university.
+- **Check consortium-specific credit prerequisites**: Some technical programmes require a specific number of ECTS credits in mathematics, programming, or lab work; highlight matching courses clearly.
+- **Apply early for reference uploads**: Many EMJM portals only send the referee link after you enter referee details, and a missing reference can automatically disqualify an otherwise complete file.', '[{"label":"European Commission — Erasmus Mundus Joint Masters","url":"https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"},{"label":"EACEA — Erasmus Mundus Catalogue","url":"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"}]'::jsonb, '00000000-0000-4000-8000-000000000023', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000010', 'daad-study-scholarships-masters-germany-guide', 'DAAD Study Scholarships for Master''s in Germany: Eligibility & Tips', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e3a8a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233b82f6%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EDAAD%20Master''s%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Tariq Mansour', '2026-12-27', '## Why the DAAD All-Disciplines Master''s Scholarship Stands Out
+
+Public universities in Germany already charge little to no tuition for most consecutive Master''s programmes, which makes living costs the main barrier for international students. The **DAAD Study Scholarships – Master Studies for All Academic Disciplines** removes that barrier with a structured monthly stipend, travel support, and optional German language training before classes begin.
+
+## Who It Is For
+
+This call targets graduates across almost every academic discipline (separate DAAD tracks exist for fine arts, music, architecture, and performing arts) who plan to pursue a full-time postgraduate Master''s degree at a state or state-recognised German university.
+
+Before applying, confirm two strict DAAD eligibility rules:
+
+- **Degree recency**: Your first university degree should generally not date back more than **6 years** at the application deadline.
+- **Residency limit**: Applicants who have already resided in Germany for **longer than 15 months** at the time of application are generally ineligible.
+
+## Funding Benefits
+
+Awardees typically receive:
+
+- **€992 per month** living stipend.
+- **Health, accident, and personal liability insurance** contributions.
+- **Travel allowance** and an annual **study allowance**.
+- Optional **pre-study German language course** (2 to 6 months in Germany) and exam fee reimbursement, even if your Master''s programme is taught in English.
+
+## Key Requirements & Timeline Notes
+
+Standard documents include a tabular **CV**, a **Letter of Motivation** (1–3 pages detailing academic and personal reasons for studying in Germany), **university transcripts and degree certificates**, an **academic recommendation letter** (on the DAAD template), **language certificates** matching your target programmes, and a **list of up to three preferred German Master''s programmes**.
+
+**Important timeline note:** DAAD deadlines vary by **country of origin**, usually falling between **September and November** for studies starting the following autumn. Always verify your exact country call inside the official DAAD Scholarship Database—and remember that you apply to the German universities separately on their own admissions timelines.
+
+## Practical Application Tips
+
+- **Research three realistic degree programmes first**: Selection panels check whether you actually meet the ECTS and language prerequisites of the German programmes listed in your DAAD form.
+- **Explain "Why Germany?" with precision**: Connect your field to specific German university chairs, research institutes, or curriculum modules rather than generic praise for German engineering or culture.
+- **Use the official DAAD reference form**: Ask your professor to follow DAAD''s current portal instructions early so the sealed or digitally uploaded reference matches the exact call format.', '[{"label":"DAAD Scholarship Database — Study Scholarships (All Disciplines)","url":"https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200"},{"label":"Study in Germany — Official Information Portal","url":"https://www.study-in-germany.de/en/"}]'::jsonb, '00000000-0000-4000-8000-000000000024', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000011', 'fulbright-masters-grant-turkiye-application-guide', 'Fulbright Master''s Grant (Türkiye): Requirements, Timeline & Strategy', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f4c81%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230284c7%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EFulbright%20T%C3%BCrkiye%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Sara Benali', '2026-12-25', '## Inside the Fulbright Master''s Grant for Applicants from Türkiye
+
+Administered by the Turkish Fulbright Commission (*Türkiye Fulbright Eğitim Komisyonu*), the Fulbright Master''s Grant supports high-achieving citizens of the Republic of Türkiye pursuing a Master''s degree in the United States. Beyond financial support covering tuition, living stipend, airfare, and health insurance (up to the programme''s annual cap), Fulbright provides university placement advising and a global alumni network.
+
+## Who It Is For—and Key Exclusions
+
+Applicants must be citizens of Türkiye who hold a Bachelor''s degree or are in their final year of undergraduate study. Check these critical eligibility rules early:
+
+- **Minimum GPA**: At least **3.00 / 4.00** or **76.66 / 100** (note that if both scales appear on your transcript, the **4.00 scale takes precedence**).
+- **English proficiency**: Minimum **TOEFL iBT 75**, **IELTS Academic 6.0**, **PTE Academic 60**, or an approved Turkish university English exam equivalent specified in the annual call.
+- **Ineligible profiles**: U.S. dual citizens, U.S. permanent residents (green card holders), and applicants currently studying or working in the United States are not eligible.
+- **Field caveats**: Clinical patient-contact programmes (such as Medicine, Dentistry, Veterinary Medicine, and Clinical Psychology) are excluded, and **MBA tracks require at least 1 year of full-time work experience**.
+
+## Official Timeline Notes
+
+The Turkish Fulbright Master''s application runs roughly **16 months ahead of U.S. enrollment**. Calls typically close in **spring (around April)** for U.S. Master''s study beginning in the autumn of the *following* year. Shortlisted candidates are invited to interviews in Ankara or online, after which nominees take standardized tests (such as GRE/GMAT and official TOEFL if needed) and apply to U.S. universities with Fulbright placement guidance.
+
+## Practical Application Tips
+
+1. **Separate your two essays cleanly**: Fulbright asks for both a **Study/Research Objective** (academic focus, specialization, why U.S. training is needed) and a **Personal Statement** (narrative arc, formative experiences, cultural ambassador mindset). Avoid repeating the same paragraphs in both.
+2. **Demonstrate home-country impact**: Fulbright is a mutual-understanding exchange programme. Articulate clearly how you will apply your U.S. training in Türkiye after graduation (remembering the J-1 two-year home-country physical presence requirement).
+3. **Choose three thoughtful recommenders**: Pair professors who supervised your capstone or research with a supervisor who can vouch for your maturity and independence.', '[{"label":"Turkish Fulbright Commission — Master''s Grant (Yüksek Lisans Bursu)","url":"https://fulbright.org.tr/burslar/t-c-vatandaslarina-verilen-burslar/yuksek-lisans-bursu"},{"label":"Fulbright Foreign Student Program Overview","url":"https://foreign.fulbrightonline.org/"}]'::jsonb, '00000000-0000-4000-8000-000000000022', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000012', 'summer-at-epfl-research-internship-guide', 'Summer@EPFL Research Internship: How to Land a Paid CS Summer in Switzerland', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23991b1b%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23dc2626%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ESummer%40EPFL%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Lina Haddad', '2026-12-23', '## Why Summer@EPFL Is a Top Research Launchpad
+
+Hosted by the School of Computer and Communication Sciences (IC) at École Polytechnique Fédérale de Lausanne in Switzerland, **Summer@EPFL** gives undergraduate and Master''s students a 2- to 3-month immersion inside world-class research labs working on systems, machine learning, security, graphics, algorithms, and communications.
+
+## Who It Is For
+
+- Students enrolled in a **Bachelor''s (at least 2nd year)** or **Master''s** programme in Computer Science, Computer Engineering, Electrical Engineering, Telecommunications, or closely related fields.
+- You **must remain an enrolled student** during the summer stay (graduating before the internship starts without continuing to a Master''s typically breaks eligibility).
+- PhD students and current EPFL students are not eligible for this track.
+
+## Funding & Logistics
+
+Selected interns receive a **CHF 1,800/month living allowance** plus **reimbursement of economy travel costs** to and from Lausanne. Most internships run between late May/June and August/September, aligned directly with your host lab''s schedule.
+
+## Required Documents & Official Timeline
+
+The Summer@EPFL application is refreshingly streamlined: you submit your **CV**, **academic transcript(s)**, and a **motivation letter**, and select your top preferred research labs inside the portal.
+
+The annual deadline consistently falls on the **Sunday closest to December 1** for the following summer—much earlier than many corporate internships. Candidates who wait until spring have already missed the window by months.
+
+## Practical Tips to Stand Out
+
+1. **Read recent papers from your target labs**: Because Summer@EPFL matches candidates directly with lab professors and PhD mentors, naming 2–3 specific labs and referencing a recent project or codebase immediately proves genuine research fit.
+2. **Make your CV project-heavy and verifiable**: Include links to GitHub repositories, technical reports, course projects, or open-source contributions that show you can write clean research code independently.
+3. **Explain your technical readiness concisely**: In your motivation letter, connect specific coursework (distributed systems, compilers, optimization, deep learning) to the exact problems your preferred EPFL lab investigates.', '[{"label":"Summer@EPFL — Official Programme Portal","url":"https://summer.epfl.ch/"},{"label":"EPFL School of Computer and Communication Sciences (IC) Labs","url":"https://www.epfl.ch/schools/ic/research/"}]'::jsonb, '00000000-0000-4000-8000-000000000039', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000013', 'tubitak-2247-c-star-undergraduate-research-guide', 'TÜBİTAK 2247-C STAR Program: Paid Undergraduate Research in Türkiye', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23065f46%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ET%C3%9CB%C4%B0TAK%202247-C%20STAR%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Dr. Amira El-Sayed', '2026-12-21', '## Why Undergraduates Should Target TÜBİTAK 2247-C STAR
+
+Many students applying to international Master''s programmes or European summer labs realize too late that research experience is the single strongest differentiator on an academic CV. **TÜBİTAK 2247-C STAR (Stajyer Araştırmacı Burs Programı)** lets undergraduates in Türkiye join active, TÜBİTAK-funded research projects—while receiving a monthly research scholarship.
+
+## Who It Is For
+
+Check the core eligibility conditions published by TÜBİTAK BİDEB:
+
+- **Citizenship**: Turkish citizens or **Blue Card (Mavi Kart)** holders enrolled in an undergraduate degree programme in Türkiye.
+- **Academic standing**: Completed at least the **1st year** of study, with at least **6 months remaining** in the normal duration of your degree, and a minimum **GPA of 2.00 / 4.00**.
+- **Entrance ranking**: Ranked within the **top 300,000 in YKS TYT**.
+- **Employment & registration**: Must **not be employed** full-time or part-time during the scholarship period, and must maintain an up-to-date **ARBİS** researcher profile.
+
+## Official Timeline Notes
+
+Unlike fixed-date international calls, 2247-C STAR opens in **periodic calls** announced on **e-bideb.tubitak.gov.tr** (often once or twice per year, with project listings published alongside the call). Monitor the BİDEB announcements page regularly and set up your ARBİS account *before* a call opens so you are not scrambling during a short submission window.
+
+## Practical Application Tips
+
+1. **Contact a Principal Investigator (PI) early**: STAR pairs you with an eligible ongoing TÜBİTAK research project. Look up faculty members in your department (or partner universities) running TÜBİTAK 1001, 1002, 1003, or 3501 projects and send a concise email with your transcript and technical skills.
+2. **Prepare a crisp motivation statement**: Explain which tasks in the host project—data collection, lab experiments, simulation, literature synthesis, or software tooling—you can contribute to from week one.
+3. **Leverage STAR as a stepping stone**: Document your deliverables carefully (posters, code, co-authored workshop papers) and nurture a relationship with your project PI; a strong reference from a TÜBİTAK project advisor carries tremendous weight for future Erasmus Mundus, DAAD, Fulbright, or EPFL applications.', '[{"label":"TÜBİTAK BİDEB — 2247-C STAR Program Information","url":"https://tubitak.gov.tr/tr/burslar/lisans/burs-programlari/icerik/2247-c-stajyer-arastirmaci-burs-programi-star"},{"label":"TÜBİTAK e-BİDEB Application Portal","url":"https://e-bideb.tubitak.gov.tr/"}]'::jsonb, '00000000-0000-4000-8000-000000000045', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000014', 'jean-monnet-scholarship-programme-guide', 'Jean Monnet Scholarship Programme: Funding Your EU Studies from Türkiye', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e40af%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234f46e5%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EProgram%20Spotlight%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EJean%20Monnet%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Program Spotlight', 'Tariq Mansour', '2026-12-19', '## One of the Most Generous EU Scholarships Available in Türkiye
+
+Funded by the European Union and managed by the **Directorate for EU Affairs (Ministry of Foreign Affairs of the Republic of Türkiye)** together with the EU Delegation to Türkiye, the **Jean Monnet Scholarship Programme** supports 3 to 12 months of postgraduate study or research at universities in EU member states across topics aligned with the **EU acquis chapters**.
+
+## Who It Is For
+
+Jean Monnet is uniquely accessible across three sectors in Türkiye:
+
+- **University sector**: Senior-year undergraduate students, Master''s/PhD students, and academic or administrative staff at universities in Türkiye.
+- **Public sector**: Civil servants and staff employed in public institutions in Türkiye.
+- **Private sector**: Employees at private companies, NGOs, chambers, and associations in Türkiye (subject to the specific work-experience rules in the annual call).
+
+## Key Requirements & EU Acquis Alignment
+
+Every applicant selects a specific **EU acquis chapter** (such as Digital Transformation & Media, Environment & Climate Change, Energy, Judiciary & Fundamental Rights, Competition Policy, or Education & Culture) and proposes a postgraduate programme in an EU member state directly linked to that chapter.
+
+Typical application documents include a **CV**, **official transcripts**, a **valid foreign language proficiency certificate** (in the official EU language of your intended study, meeting the score threshold listed in that year''s call), **passport/ID documentation**, and sector-specific enrollment or employment verification forms.
+
+## Official Timeline Notes
+
+The annual announcement usually launches in **late summer or early autumn**, with application deadlines typically falling in **late October** (for example, late October for the following academic year''s cohort). Candidates who pass administrative and eligibility checks sit a **written exam** testing analytical writing on EU acquis topics in their target language.
+
+## Practical Application Tips
+
+1. **Pick your acquis chapter before picking universities**: Don''t force an unrelated degree into an EU chapter. Read the Directorate for EU Affairs chapter briefs to make sure your intended curriculum matches the chapter''s policy scope.
+2. **Prepare for the written exam early**: Practice writing structured, policy-grounded essays in your study language analyzing how Türkiye''s alignment with your chosen chapter impacts institutions, citizens, or industry.
+3. **Double-check language certificate validity**: Jean Monnet enforces strict rules on which exams (YDS, e-YDS, TOEFL, IELTS, DELF, TestDaF, etc.) and issue dates are accepted—verify the official annual call PDF line by line.', '[{"label":"Jean Monnet Scholarship Programme — Official Portal","url":"https://jeanmonnet.org.tr/"},{"label":"Directorate for EU Affairs — Ministry of Foreign Affairs of Türkiye","url":"https://www.ab.gov.tr/"}]'::jsonb, '00000000-0000-4000-8000-000000000021', '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000015', 'how-to-write-a-strong-statement-of-purpose', 'How to Write a Strong Statement of Purpose & Motivation Letter', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23a855f7%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EMotivation%20Letters%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EStatement%20of%20Purpose%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Motivation Letters', 'Sara Benali', '2026-12-17', '## Statement of Purpose vs. Motivation Letter: Know the Difference
+
+Although many European portals use *Motivation Letter* and North American universities ask for a *Statement of Purpose (SOP)*, both answer the same fundamental question: **Why you, why this programme, and why now?** The main nuance is emphasis—an SOP leans heavily into your intellectual trajectory, research questions, and academic preparation, whereas a scholarship motivation letter often blends academic goals with leadership and societal impact.
+
+## A High-Impact Five-Paragraph Blueprint
+
+Whether your limit is 500 words or two pages, this structure keeps committees engaged from start to finish:
+
+1. **Focused Opening (10–15%)**: Skip clichés ("I have always been fascinated by science"). Start with the exact problem, question, or project that crystallized your direction.
+2. **Academic & Technical Foundation (25%)**: Highlight the advanced courses, thesis, or lab methods that prepared you to handle graduate-level work or a demanding internship.
+3. **Evidence Through Action (25%)**: Dive deeply into one or two flagship projects. State the challenge, your exact contribution, the obstacle you overcame, and what you learned—not just a list of titles already on your CV.
+4. **Tailored Programme Fit (20%)**: Name two or three specific courses, labs, faculty members, or mobility tracks in the target programme and explain how they fill the exact gap between where you are and where you are going.
+5. **Post-Programme Impact (15%)**: Sketch a realistic 3-to-5-year path showing how you will put the degree or fellowship to work.
+
+## Addressing Weak Spots Without Sounding Defensive
+
+Have a lower GPA in your sophomore year, a switch in majors, or a gap semester? Address it briefly and matter-of-factly in two or three sentences: note the context, point to upward grade trends or later high-level coursework, and move immediately back to your strengths. Never apologize excessively or blame instructors.
+
+## Final Revision Checklist
+
+- **The "swap test"**: If you could replace the university or scholarship name with another one without rewriting a full paragraph, your "Why this programme" section is too generic.
+- **Cut filler adjectives**: Replace words like *passionate*, *hardworking*, and *prestigious* with verifiable facts and outcomes.
+- **Read it aloud**: Awkward transitions and overly long sentences stand out immediately when spoken.', '[{"label":"MIT Communication Lab — Graduate School Personal Statement","url":"https://mitcommlab.mit.edu/"},{"label":"Purdue OWL — Writing the Personal Statement","url":"https://owl.purdue.edu/"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000016', 'building-a-competitive-academic-cv-as-an-undergraduate', 'Building a Competitive Academic CV as an Undergraduate', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f766e%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2314b8a6%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3ECV%20Writing%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EUndergraduate%20Academic%20CV%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'CV Writing', 'Dr. Amira El-Sayed', '2026-12-15', '## You Don''t Need Published Papers to Have a Strong Academic CV
+
+Many undergraduates hesitate to apply for top Master''s scholarships or summer research internships because they assume an academic CV requires journal publications. Admissions committees do not expect a sophomore or junior to have a PhD-level publication list—they look for **academic rigor, independent initiative, and clear potential for research or graduate study**.
+
+## Recommended Section Order for Undergraduates
+
+Keep formatting clean, single-column, and easy to scan (1 to 2 pages maximum):
+
+1. **Header**: Full name, email, phone, city/country, and clickable links (GitHub, Google Scholar, LinkedIn, or academic portfolio). Omit unnecessary personal details like marital status or full street address unless requested.
+2. **Education**: Degree, university, expected graduation month/year, official GPA with scale (e.g., 3.74 / 4.00), honors/class rank if strong, thesis or capstone title, and 4–6 relevant upper-division courses.
+3. **Research & Academic Projects**: Treat substantial capstone projects, independent studies, or lab volunteering as first-class entries. State the research question, methodology/tools, and tangible outcome (poster, report, benchmark improvement, open-source artifact).
+4. **Experience & Teaching**: Include summer internships, undergraduate teaching assistantships (UTA), lab assistant roles, or tutoring.
+5. **Honors, Awards & Grants**: Dean''s list, merit tuition waivers, TÜBİTAK or university undergraduate grants, hackathon placements, or Olympiad medals.
+6. **Skills & Languages**: Group technical tools logically and list spoken languages with standard **CEFR levels** (e.g., English C1 — IELTS 7.5; German B1).
+7. **Extracurricular Leadership & Volunteering**: Keep it selective—highlight roles where you organized events, mentored peers, or led a technical student team.
+
+## Turning Coursework Into Compelling Bullet Points
+
+Compare these two versions of the same undergraduate project:
+
+- *Weak*: "Did a machine learning course project on medical images using Python."
+- *Strong*: "Trained a PyTorch ResNet-50 classifier on 12,000 chest X-ray scans with class-balanced augmentation, improving macro-F1 from 0.71 to 0.84; authored a 10-page IEEE-format technical report."
+
+## Formatting Standards That Always Pass Review
+
+Use a crisp readable font (10–11 pt), consistent date alignment, reverse-chronological ordering within each section, and export as a text-selectable PDF named clearly (for example, *Firstname_Lastname_CV.pdf*).', '[{"label":"Stanford Career Education — CVs & Resumes","url":"https://careered.stanford.edu/"},{"label":"Europass — Create Your European CV","url":"https://europa.eu/europass/en"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000017', 'how-to-ask-professors-for-letters-of-recommendation', 'How to Ask Professors for Strong Letters of Recommendation', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230369a1%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230ea5e9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EApplication%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ERecommendation%20Letters%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Application Guide', 'Lina Haddad', '2026-12-13', '## Depth of Knowledge Beats Prestigious Titles
+
+One of the biggest misconceptions among students is that a brief letter from a department chair or dean who barely knows them carries more weight than a detailed letter from an assistant professor who supervised their lab project. Selection committees can spot generic "Student X earned an A in my class" letters instantly. Always prioritize referees who have seen you **think critically, solve messy problems, and respond to feedback**.
+
+## When to Ask
+
+Reach out **4 to 6 weeks before your earliest deadline**. Professors juggle teaching, grant writing, and advising; giving them comfortable lead time turns a rushed half-page note into a thoughtful, detailed endorsement.
+
+## Make It Easy to Say Yes: The "Referee Packet"
+
+Once a professor agrees to support your application, send a single well-organized email containing everything they need:
+
+- Your updated **CV** and **unofficial transcript**.
+- A **draft of your Statement of Purpose or motivation letter** so their letter reinforces your narrative.
+- A **3-to-5 bullet reminder** of the exact courses, project title, thesis topic, or class presentation you completed with them (especially helpful if the class was a year ago).
+- A clean **table of programmes**, listing each programme name, submission method (automated portal link vs. PDF upload), and exact deadline.
+
+## A Simple, Respectful Request Template
+
+> Dear Prof. [Last Name],
+>
+> I hope you are having a great semester. I really enjoyed your [Course Name] class last spring—especially our project on [Topic]—and I am now applying to Master''s scholarships in [Field] for Fall 2027, including [Programme 1] and [Programme 2].
+>
+> Would you feel comfortable writing a strong letter of recommendation on my behalf? My earliest deadline is [Date]. If you are able to support my applications, I would be happy to share my CV, transcript, draft motivation letter, and a brief summary of my work in your course.
+>
+> Thank you very much for considering this,
+> [Your Name]
+
+Notice the phrase *"comfortable writing a strong letter"*—it gracefully gives the professor an easy way to decline if they cannot write enthusiastically.
+
+## Follow-Up Etiquette & Gratitude
+
+Send a polite reminder **10 days** and **3 days** before the deadline if a portal still shows "Pending." Where portals offer a confidentiality waiver (such as FERPA in U.S. applications), waiving your right to view the letter signals credibility to admissions committees. Finally, always email your referees afterward to thank them—and let them know where you get accepted!', '[{"label":"UC Berkeley Career Engagement — Letters of Recommendation","url":"https://career.berkeley.edu/"},{"label":"Cornell Graduate School — Requesting Recommendations","url":"https://gradschool.cornell.edu/"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000018', 'preparing-for-ielts-and-toefl-language-requirements', 'Preparing for IELTS & TOEFL: Meeting International Language Requirements', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234338ca%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236366f1%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EApplication%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EIELTS%20%26amp%3B%20TOEFL%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Application Guide', 'Tariq Mansour', '2026-12-11', '## Decode CEFR Levels and Sub-Score Rules First
+
+International scholarships frequently express English proficiency using the **Common European Framework of Reference (CEFR)** or test-specific cutoffs. As a practical benchmark:
+
+- **CEFR B2**: Typically corresponds to **IELTS Academic 5.5–6.5** or **TOEFL iBT 72–94** (common baseline for many Master''s scholarships and internships like Fulbright Türkiye or MBZUAI).
+- **CEFR C1**: Typically corresponds to **IELTS Academic 7.0–8.0** or **TOEFL iBT 95–113** (often required by selective global fellowships such as Schwarzman Scholars or top UK/European tracks).
+
+**Watch the hidden trap: section minimums.** A programme may require IELTS 6.5 overall *with no band below 6.0*, or TOEFL 90 *with at least 22 in Writing*. Check sub-score thresholds for every programme on your shortlist before booking your exam.
+
+## IELTS Academic vs. TOEFL iBT: Which Should You Pick?
+
+Both are widely accepted worldwide, so choose the format where you perform more naturally:
+
+- **IELTS Academic**: Features a **face-to-face (or live video) Speaking interview** with a human examiner, varied accents in Listening (UK, Australian, North American), and shorter varied question types in Reading.
+- **TOEFL iBT**: Delivered fully on computer, including **microphone-recorded Speaking tasks**, integrated Listening + Reading + Writing synthesis tasks, and heavily academic North American lecture passages.
+
+Check one detail before registering: **both IELTS and TOEFL scores expire 2 years from the test date**, and some programmes require your score to remain valid through the *enrollment* date—not only the application deadline.
+
+## A Realistic 8-Week Study Plan
+
+1. **Weeks 1–2 (Baseline & Mechanics)**: Take one full timed official diagnostic test to identify your weakest section. Learn the exact grading rubrics for Writing and Speaking.
+2. **Weeks 3–5 (Targeted Skill Drills)**: Practice timed Reading and Listening daily, and write two full essays per week reviewing coherence, paragraph structure, and lexical precision.
+3. **Weeks 6–7 (Full Timed Simulations)**: Complete at least three full-length mock tests under real exam timing (including speaking out loud with a timer).
+4. **Week 8 (Polish & Logistics)**: Review recurring grammar/timing slips, confirm your passport ID requirements for test day, and rest the night before.
+
+## What About Medium of Instruction (MOI) Waivers?
+
+Some universities waive IELTS/TOEFL if your Bachelor''s degree was taught 100% in English—**but many major scholarship bodies still require an official standardized test**. Never assume an MOI letter will be accepted until you confirm it directly in the official call.', '[{"label":"IELTS Official — Test Format & Preparation","url":"https://www.ielts.org/"},{"label":"ETS — Official TOEFL iBT Information","url":"https://www.ets.org/toefl.html"},{"label":"Council of Europe — CEFR Language Levels","url":"https://www.coe.int/en/web/common-european-framework-reference-languages"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000019', 'navigating-international-scholarships-from-turkiye', 'Navigating International Scholarships from Türkiye: Documents, Apostille & Timelines', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f59e0b%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EScholarship%20Tips%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ET%C3%BCrkiye%20Applicant%20Guide%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Scholarship Tips', 'Sara Benali', '2026-12-09', '## Practical Realities for Applicants Applying from Türkiye
+
+Students applying abroad from Türkiye have access to an impressive mix of global and bilateral programmes—including Erasmus Mundus, DAAD, Fulbright Türkiye, Jean Monnet, Italian MAECI, KAIST, and European summer research internships. Yet many strong applicants lose precious weeks to paperwork friction that is completely avoidable once you know the workflow.
+
+## Transcripts, Diplomas, and e-Devlet Verification
+
+Start by checking what each portal accepts at the **application stage** versus the **enrollment/visa stage**:
+
+- **English documents directly from your Student Affairs (*Öğrenci İşleri*)**: Most Turkish universities issue official English transcripts and graduation/student certificates. Request these early—they save you translation costs and match international formats cleanly.
+- **e-Devlet barcoded PDFs**: Widely accepted for initial online applications (and easy to verify via QR code), though some foreign universities or consulates still request **wet-stamped (*ıslak imzalı*)** copies once you are admitted.
+- **GPA scale note**: If your transcript displays both a 4.00 GPA and a 100-point YÖK conversion, always report your official primary scale honestly—never inflate it with unofficial converters.
+
+## Translations, Notary & Apostille Workflow
+
+If a host university or embassy requires legalized documents (common for Italy, Germany, and national visa applications):
+
+1. Obtain the original Turkish/English document with a wet signature and official stamp from your university.
+2. Have Turkish-only documents translated by a **sworn translator (*yeminli tercüman*)** and notarized (*noter onaylı*) if required.
+3. Request an **Apostille (*Apostil Şerhi*)**—free of charge in Türkiye—from your local **District Governorate (*Kaymakamlık*)** or **Governorate (*Valilik*)** for educational and administrative documents (or judicial offices for court/criminal record documents).
+
+## Budgeting Hidden Upfront Costs
+
+Even "fully funded" scholarships rarely reimburse upfront application expenses. Plan a dedicated application budget covering:
+
+- Standardized test fees (IELTS/TOEFL, GRE/GMAT where needed) and extra score-reporting fees.
+- University application fees (for example, uni-assist in Germany or U.S. graduate portals where fee waivers don''t apply).
+- Sworn translations, passport renewal (ensure at least 12–18 months of remaining validity), and visa/appointment service fees.
+- **Partial-funding awareness**: If you win a tuition-only grant (such as NL Scholarship or Karolinska Institutet), factor in proof-of-funds requirements like Germany''s *Sperrkonto* or national visa bank balances.
+
+## A 12-Month Calendar from Türkiye
+
+- **May–July**: Prepare IELTS/TOEFL, shortlist programmes, and gather English transcripts.
+- **August–October**: Draft SOPs and request recommendation letters; submit **Jean Monnet**, **DAAD** (country-specific autumn calls), and early European fellowships.
+- **November–December**: Submit **Summer@EPFL**, **ETH SSRF**, **MPI-SWS**, and early **Erasmus Mundus** consortia.
+- **January–April**: Submit remaining **Erasmus Mundus**, **MAECI Italy**, **Fulbright Master''s (Türkiye)**, and **TÜBİTAK 2247-C STAR** calls; prepare for spring interviews and visa appointments.', '[{"label":"e-Devlet Kapısı — Official Public Services Portal","url":"https://www.turkiye.gov.tr/"},{"label":"Republic of Türkiye Ministry of Foreign Affairs","url":"https://www.mfa.gov.tr/"},{"label":"Study in Europe — Official EU Higher Education Portal","url":"https://education.ec.europa.eu/study-in-europe"}]'::jsonb, null, '2026-11-10T09:00:00.000Z'),
+('10000000-0000-4000-8000-000000000020', 'common-scholarship-and-internship-application-mistakes', '10 Common Scholarship & Internship Application Mistakes to Avoid', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22630%22%20viewBox%3D%220%200%201200%20630%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%239a3412%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ef4444%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22630%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22120%22%20r%3D%22220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22540%22%20r%3D%22180%22%20fill%3D%22rgba(255%2C255%2C255%2C0.06)%22%2F%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22220%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%3Ctext%20x%3D%22190%22%20y%3D%22116%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EScholarship%20Tips%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22340%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3E10%20Mistakes%20to%20Avoid%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%22405%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-size%3D%2222%22%20fill%3D%22rgba(255%2C255%2C255%2C0.85)%22%3ESIMS%20Student%20Resource%20Guide%3C%2Ftext%3E%0A%3C%2Fsvg%3E', 'Scholarship Tips', 'Lina Haddad', '2026-12-08', '## Why Qualified Candidates Still Get Rejected
+
+Every application cycle, students with high GPAs and strong projects get screened out before a human committee even finishes reading their motivation letter. Almost all of those rejections stem from preventable process mistakes rather than a lack of talent. Audit your next application against these ten pitfalls.
+
+## 1. Skipping Mandatory Eligibility Gates
+
+Never skim the fine print. Programmes routinely enforce hard cutoffs on **current enrollment status** (e.g., summer research internships that disqualify students who graduate before the summer), **years since Bachelor''s degree**, **host-country residency limits**, or **dual citizenship**. Verify every hard requirement before writing a single word.
+
+## 2. Recycling a Generic Motivation Letter
+
+Copying the same essay across five scholarships almost always shows—and accidentally leaving another university''s name in paragraph four is an instant rejection. Keep your core personal story consistent, but rewrite the programme-fit section from scratch for every call.
+
+## 3. Overlooking Language Sub-Score Minimums
+
+Meeting an overall IELTS 6.5 or TOEFL 90 does not help if a programme demands a minimum 6.5 in Writing and you scored 6.0. Check both overall and component thresholds early enough to schedule a retake.
+
+## 4. Asking Referees at the Last Minute
+
+Emailing a professor five days before a portal closes creates stress and produces vague, generic endorsements. Request letters 4–6 weeks ahead and supply a concise summary of your achievements.
+
+## 5. Misreading Timezones and Portal Deadlines
+
+"January 15 at 23:59 CET" is earlier than midnight in several regions—and servers routinely slow down in the final hours. Treat **48 hours before the official cutoff** as your personal deadline.
+
+## 6. Uploading Sloppy or Unreadable PDFs
+
+Crooked smartphone photos of transcripts, upside-down scans, password-protected PDFs, or filenames like *final_final_v3.pdf* frustrate reviewers. Merge multi-page transcripts cleanly, verify text legibility, and use professional filenames.
+
+## 7. Inconsistent Dates and Titles Across Documents
+
+If your CV says you interned from June to August 2025, your application form says May to September, and your motivation letter mentions "last winter," reviewers question attention to detail. Cross-check dates across every field.
+
+## 8. Focusing Only on Responsibilities Instead of Results
+
+Listing job duties ("Responsible for testing APIs") blends into the crowd. Emphasize measurable results, technical decisions, and what changed because you were on the project.
+
+## 9. Ignoring "Soft" Preferred Qualifications
+
+Mandatory requirements get you past the first filter; preferred qualifications win the shortlist. If a call highlights leadership, home-country impact, or prior lab skills, make sure your essays and CV visibly address those themes.
+
+## 10. Submitting Without a Fresh Pair of Eyes
+
+After staring at your own motivation letter for ten hours, your brain automatically corrects typos and missing words. Ask a trusted mentor, classmate, or writing center advisor to read your complete PDF package before you press submit.', '[{"label":"DAAD — Tips for a Successful Application","url":"https://www.daad.de/en/"},{"label":"European Commission — Erasmus+ Opportunities Guide","url":"https://erasmus-plus.ec.europa.eu/"}]'::jsonb, null, '2026-11-10T09:00:00.000Z')
 on conflict (slug) do update set
   id = excluded.id,
   title = excluded.title,
