@@ -203,7 +203,8 @@ create policy "own packages" on application_packages for all using (user_id = au
 create policy "own documents" on documents           for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own tracked"  on tracked_applications for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own events"   on application_events   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
-create policy "own ai usage" on ai_usage             for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "own ai usage read"   on ai_usage      for select using (user_id = auth.uid());
+create policy "own ai usage insert" on ai_usage      for insert with check (user_id = auth.uid());
 
 -- =========================================================
 -- STORAGE: private bucket, PDF only, 5 MB, folder = user id

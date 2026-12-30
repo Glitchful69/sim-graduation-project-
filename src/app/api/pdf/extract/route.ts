@@ -5,8 +5,41 @@ import { MAX_PDF_BYTES, MIN_EXTRACTED_PDF_CHARS } from "@/lib/p4/constants";
 import { getServerUserId } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
-type ExtractFailureReason = "unauthorized" | "not_pdf" | "too_large" | "scanned" | "password_protected" | "unreadable";
+const EXTRACT_TIMEOUT_MS = 15_000;
+
+type ExtractFailureReason =
+  | "unauthorized"
+  | "not_pdf"
+  | "too_large"
+  | "scanned"
+  | "password_protected"
+  | "timeout"
+  | "unreadable";
+
+class ExtractTimeoutError extends Error {
+  constructor() {
+    super("PDF text extraction timed out");
+    this.name = "ExtractTimeoutError";
+  }
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new ExtractTimeoutError()), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
+}
 
 function fail(reason: ExtractFailureReason, message: string, status = 400) {
   return Response.json({ ok: false, reason, message }, { status });
@@ -47,7 +80,10 @@ export async function POST(request: Request) {
       return fail("not_pdf", "Please select a PDF file to upload.");
     }
 
-    if (file.type !== "application/pdf") {
+    const hasPdfExtension = file.name.toLowerCase().endsWith(".pdf");
+    const isAllowedMime =
+      file.type === "application/pdf" || (file.type === "" && hasPdfExtension);
+    if (!isAllowedMime) {
       return fail("not_pdf", "Only PDF files are supported. Please upload a .pdf file.");
     }
 
@@ -65,7 +101,7 @@ export async function POST(request: Request) {
     }
 
     try {
-      const { text } = await extractText(bytes, { mergePages: true });
+      const { text } = await withTimeout(extractText(bytes, { mergePages: true }), EXTRACT_TIMEOUT_MS);
       const cleaned = (typeof text === "string" ? text : "").trim();
       const nonWhitespaceChars = cleaned.replace(/\s+/g, "").length;
 
@@ -75,6 +111,13 @@ export async function POST(request: Request) {
 
       return Response.json({ ok: true, text: cleaned }, { status: 200 });
     } catch (err) {
+      if (err instanceof ExtractTimeoutError) {
+        return fail(
+          "timeout",
+          "PDF text extraction timed out. Please try a smaller or simpler PDF.",
+          504,
+        );
+      }
       if (isPasswordError(err)) {
         return fail(
           "password_protected",

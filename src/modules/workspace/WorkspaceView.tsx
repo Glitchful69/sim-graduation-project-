@@ -235,7 +235,10 @@ export function WorkspaceView() {
       setUploadError("Please choose a PDF file to upload.");
       return;
     }
-    if (uploadFile.type !== "application/pdf") {
+    const hasPdfExtension = uploadFile.name.toLowerCase().endsWith(".pdf");
+    const isAllowedMime =
+      uploadFile.type === "application/pdf" || (uploadFile.type === "" && hasPdfExtension);
+    if (!isAllowedMime) {
       setUploadError("Only PDF files are supported. Please select a valid .pdf file.");
       return;
     }
@@ -254,25 +257,41 @@ export function WorkspaceView() {
         body: formData,
       });
 
-      const payload = (await res.json()) as {
+      const payload = (await res.json().catch(() => null)) as {
         ok: boolean;
         text?: string;
-        reason?: "not_pdf" | "too_large" | "scanned";
+        reason?:
+          | "unauthorized"
+          | "not_pdf"
+          | "too_large"
+          | "scanned"
+          | "password_protected"
+          | "timeout"
+          | "unreadable";
         message?: string;
-      };
+      } | null;
 
-      if (!payload.ok) {
-        if (payload.reason === "scanned") {
+      if (!res.ok || !payload?.ok) {
+        if (payload?.reason === "scanned") {
           setUploadError("Please upload a text-based PDF.");
-        } else if (payload.reason === "too_large") {
+        } else if (payload?.reason === "too_large") {
           setUploadError(`PDF file exceeds the ${MAX_PDF_MB} MB limit.`);
+        } else if (payload?.reason === "timeout" || res.status === 504) {
+          setUploadError(
+            payload?.message || "PDF text extraction timed out. Please try a smaller or simpler PDF.",
+          );
         } else {
-          setUploadError(payload.message || "Only text-based PDF files are supported.");
+          setUploadError(payload?.message || "Only text-based PDF files are supported.");
         }
         return;
       }
 
-      const created = await uploadPdf(uploadFile, {
+      const fileToUpload =
+        uploadFile.type === "application/pdf"
+          ? uploadFile
+          : new File([uploadFile], uploadFile.name, { type: "application/pdf" });
+
+      const created = await uploadPdf(fileToUpload, {
         doc_type: uploadDocType,
         title: uploadTitle.trim() || uploadFile.name,
         package_id: uploadTargetPkgId || null,

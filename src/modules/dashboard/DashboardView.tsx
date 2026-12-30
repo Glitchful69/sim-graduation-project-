@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Badge, Button, Card, EmptyState, Spinner } from "@/components/ui";
 import { DOC_TYPE_LABELS, FIELD_LABELS, OPPORTUNITY_TYPE_LABELS, TRACKER_STATUS_LABELS } from "@/lib/enums";
+import { todayISO } from "@/lib/utils";
 import { computeProfileCompleteness } from "@/modules/profile/completeness";
 import { listOpportunities } from "@/repos/opportunities";
 import { listDocuments, listPackages } from "@/repos/packages";
@@ -127,9 +128,11 @@ export function DashboardView() {
 
   const topEligible = useMemo(() => {
     if (!completeness.isRequiredComplete) return [];
-    const results = getCompatibilityResultsSafe(profile, opportunities);
+    const today = todayISO();
+    const openOpportunities = opportunities.filter((o) => o.deadline >= today);
+    const results = getCompatibilityResultsSafe(profile, openOpportunities);
     const eligibleIds = new Set(results.filter((r) => r.tier === "eligible").map((r) => r.opportunity_id));
-    return opportunities
+    return openOpportunities
       .filter((o) => eligibleIds.has(o.id))
       .slice()
       .sort((a, b) => a.deadline.localeCompare(b.deadline))
