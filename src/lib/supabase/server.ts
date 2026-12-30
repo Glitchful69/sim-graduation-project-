@@ -1,7 +1,7 @@
 // OWNER: Person 1. Server Supabase client for API routes (reads the auth cookie).
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { isLive } from "@/lib/data-mode";
+import { isAiLive, isLive } from "@/lib/data-mode";
 import { DEMO_USER } from "@/seed/demo-user";
 
 export async function getServerSupabase() {
@@ -23,9 +23,12 @@ export async function getServerSupabase() {
   });
 }
 
-/** Current user id for API routes. Mock mode returns the demo user. Null = not signed in. */
+/** Current user id for API routes. Mock mode returns the demo user (refused in production with live AI). Null = not signed in. */
 export async function getServerUserId(): Promise<string | null> {
-  if (!isLive) return DEMO_USER.id;
+  if (!isLive) {
+    if (isAiLive && process.env.NODE_ENV === "production") return null;
+    return DEMO_USER.id;
+  }
   const supabase = await getServerSupabase();
   const { data } = await supabase.auth.getUser();
   return data.user?.id ?? null;
