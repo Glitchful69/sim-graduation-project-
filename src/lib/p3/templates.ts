@@ -1,7 +1,7 @@
 // OWNER: P3. Deterministic text used when AI_MODE=mock and as the fallback when the AI fails.
 // Pure functions: built only from the request data, never inventing facts.
-import { FIELD_LABELS, TIER_LABELS } from "@/lib/enums";
-import type { ExplainRequest, LetterRequest, ReviewableDocType, ReviewResult } from "./ai-contracts";
+import { FIELD_LABELS, OPPORTUNITY_TYPE_LABELS, TARGET_LEVEL_LABELS, TIER_LABELS } from "@/lib/enums";
+import type { ExplainRequest, LetterRequest, ReviewableDocType, ReviewResult, TailoredLetterRequest } from "./ai-contracts";
 
 const joinList = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
@@ -66,6 +66,66 @@ export function demoLetter(req: LetterRequest): string {
     .filter(Boolean);
   const name = req.full_name?.trim();
   return [...body, name ? `Sincerely,\n${name}` : "Sincerely,"].join("\n\n");
+}
+
+export function demoTailoredLetter(req: TailoredLetterRequest): string {
+  const o = req.opportunity;
+  const p = req.profile;
+  const name = p.full_name?.trim() || "[Your Full Name]";
+  const university = p.university?.trim() || "[Your University]";
+  const major = p.major?.trim() || "[Your Major]";
+  const gpa = p.gpa?.trim();
+  const oppType = OPPORTUNITY_TYPE_LABELS[o.type].toLowerCase();
+  const targetLevel = TARGET_LEVEL_LABELS[o.academic_level];
+  const oppField = FIELD_LABELS[o.field];
+  const locationPhrase = o.country && o.country !== "Global / Multiple" ? ` in ${o.country}` : "";
+
+  const openingByTone = {
+    academic_formal: `I am writing to formally submit my application for the ${o.title} offered by ${o.organization}${locationPhrase}. As a candidate pursuing ${targetLevel} opportunities in ${oppField}, I am drawn to the academic rigor and mission of this ${oppType}.`,
+    enthusiastic_driven: `I am excited to apply for the ${o.title} with ${o.organization}${locationPhrase}! This ${oppType} aligns closely with my drive to grow in ${oppField} and contribute meaningfully at the ${targetLevel} level.`,
+    concise_direct: `I am applying for the ${o.title} at ${o.organization}${locationPhrase}. My academic background and practical skills align directly with this ${targetLevel} ${oppType} in ${oppField}.`,
+  }[req.tone];
+
+  const academicBits = [
+    `I am studying ${major} at ${university}${gpa ? `, maintaining a grade average of ${gpa}` : ""}.`,
+    p.languages?.length ? `My language profile includes ${joinList(p.languages)}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const experienceBits = [
+    p.experiences?.length
+      ? `My relevant background includes ${sentence(p.experiences.slice(0, 3).join("; "))}`
+      : "Through [Relevant Project or Experience], I have built practical problem-solving habits relevant to this program.",
+    p.skills?.length ? `Key skills I bring include ${joinList(p.skills.slice(0, 8))}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const highlightParagraph = req.personal_highlight?.trim()
+    ? `${sentence(req.personal_highlight)} ${o.requirements?.length ? `I have reviewed the key requirements for ${o.title} and prepared my profile accordingly.` : ""}`.trim()
+    : p.career_objective?.trim()
+      ? `${sentence(p.career_objective)} Participating in ${o.title} represents a focused step toward this objective.`
+      : `I am particularly motivated by ${o.title} because of [Specific Reason You Chose This Program] and how it supports my goals in ${oppField}.`;
+
+  const closingByTone = {
+    academic_formal: `Thank you for your time and careful consideration of my application to ${o.title}. I would be honored to contribute to ${o.organization} and look forward to the possibility of joining your cohort.`,
+    enthusiastic_driven: `Thank you for considering my application. I would be thrilled to bring my energy and commitment to ${o.title} at ${o.organization}, and I look forward to hearing from you.`,
+    concise_direct: `Thank you for reviewing my application for ${o.title}. I look forward to the opportunity to contribute to ${o.organization}.`,
+  }[req.tone];
+
+  return [
+    `Dear ${o.organization} Selection Committee,`,
+    openingByTone,
+    academicBits,
+    experienceBits,
+    highlightParagraph,
+    closingByTone,
+    `Sincerely,\n${name}`,
+  ]
+    .map((paragraph) => paragraph.replace(/\s+\n/g, "\n").trim())
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 // ---------------------------------------------------------------------------

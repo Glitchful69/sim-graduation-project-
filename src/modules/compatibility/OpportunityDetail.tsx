@@ -2,7 +2,7 @@
 // OWNER: P3. One opportunity: per-requirement results, explanation, required documents, bookmark.
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ExternalLink, UserRound } from "lucide-react";
+import { ArrowLeft, ExternalLink, ScrollText, UserRound } from "lucide-react";
 import { Badge, Card, EmptyState } from "@/components/ui";
 import { FIELD_LABELS, OPPORTUNITY_TYPE_LABELS, TARGET_LEVEL_LABELS } from "@/lib/enums";
 import { isExpired, requirementLabel } from "@/lib/p3/eligibility";
@@ -111,12 +111,18 @@ export function OpportunityDetail({ id }: { id: string }) {
             <p className="text-slate-600">{opportunity.organization}</p>
             <DeadlineText deadline={opportunity.deadline} />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <BookmarkButton
               saved={saved.savedIds.has(opportunity.id)}
               pending={saved.pending.has(opportunity.id)}
               onToggle={() => void saved.toggle(opportunity.id)}
             />
+            <Link
+              href={`/tailored-letter?opportunityId=${opportunity.id}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100"
+            >
+              <ScrollText size={15} /> Generate Specialized Letter
+            </Link>
             <a
               href={opportunity.official_url}
               target="_blank"

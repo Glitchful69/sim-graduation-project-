@@ -6,6 +6,7 @@ import {
   FolderOpen,
   LayoutDashboard,
   PenLine,
+  ScrollText,
   Sparkles,
   UserRound,
   type LucideIcon,
@@ -24,6 +25,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/workspace", label: "My Applications", icon: FolderOpen },
   { href: "/cv-builder", label: "CV Builder", icon: FileText },
   { href: "/letter-assistant", label: "Letter Assistant", icon: PenLine },
+  { href: "/tailored-letter", label: "Specialized Letter", icon: ScrollText },
   { href: "/ai-review", label: "AI Review", icon: Sparkles },
   { href: "/tracker", label: "Tracker", icon: CalendarCheck },
 ];
