@@ -28,10 +28,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(1),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(1),
+      opportunity_id: oppId(8),
       package_id: pkgId(1),
-      title: "Global Excellence Master's Scholarship",
-      organization: "Orion Foundation",
+      title: "Gates Cambridge Scholarship",
+      organization: "Gates Cambridge Trust (University of Cambridge)",
       status: "preparing",
       status_history: [{ status: "preparing", changed_at: "2026-12-03T09:00:00.000Z" }],
       deadline: offsetLocalDate(3), // Due within 7 days
@@ -43,10 +43,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(2),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(3),
+      opportunity_id: oppId(20),
       package_id: pkgId(2),
-      title: "Software Engineering Summer Internship",
-      organization: "Helix Labs",
+      title: "Google Student Internships",
+      organization: "Google LLC",
       status: "submitted",
       status_history: [
         { status: "preparing", changed_at: "2026-12-01T10:00:00.000Z" },
@@ -61,10 +61,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(3),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(9),
+      opportunity_id: oppId(18),
       package_id: pkgId(3),
-      title: "Data Science Internship",
-      organization: "Northwind Analytics",
+      title: "CERN Summer Student Programme 2027 (Member and Non-Member State)",
+      organization: "CERN (European Organization for Nuclear Research)",
       status: "under_review",
       status_history: [
         { status: "preparing", changed_at: "2026-11-28T08:30:00.000Z" },
@@ -72,7 +72,7 @@ export function createSeedApplications(): TrackedApplication[] {
         { status: "under_review", changed_at: "2026-12-11T09:45:00.000Z" },
       ],
       deadline: offsetLocalDate(5), // Due within 7 days
-      notes: "Recruiter confirmed application moved to technical screening.",
+      notes: "Application is under review. Waiting for the selection outcome.",
       submitted_at: "2026-12-04T12:00:00.000Z",
       created_at: "2026-11-28T08:30:00.000Z",
       updated_at: "2026-12-11T09:45:00.000Z",
@@ -80,10 +80,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(4),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(15),
+      opportunity_id: oppId(2),
       package_id: null,
-      title: "Cybersecurity Internship",
-      organization: "Shieldwork",
+      title: "Fulbright Egyptian Student Program – Master's Degree",
+      organization: "The Binational Fulbright Commission in Egypt (U.S. Department of State and Government of Egypt)",
       status: "interview",
       status_history: [
         { status: "preparing", changed_at: "2026-11-20T11:00:00.000Z" },
@@ -92,7 +92,7 @@ export function createSeedApplications(): TrackedApplication[] {
         { status: "interview", changed_at: "2026-12-13T15:00:00.000Z" },
       ],
       deadline: offsetLocalDate(22),
-      notes: "Prepare security fundamentals and past web engineering project examples.",
+      notes: "Prepare for the selection interview: study plan, motivation and examples of past projects.",
       submitted_at: "2026-11-27T14:15:00.000Z",
       created_at: "2026-11-20T11:00:00.000Z",
       updated_at: "2026-12-13T15:00:00.000Z",
@@ -100,10 +100,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(5),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(16),
+      opportunity_id: oppId(4),
       package_id: pkgId(4),
-      title: "Africa & Middle East Leaders Scholarship",
-      organization: "Horizon Fund",
+      title: "Stipendium Hungaricum",
+      organization: "Tempus Public Foundation (Government of Hungary)",
       status: "waitlisted",
       status_history: [
         { status: "preparing", changed_at: "2026-11-10T09:00:00.000Z" },
@@ -120,10 +120,10 @@ export function createSeedApplications(): TrackedApplication[] {
     {
       id: appId(6),
       user_id: DEMO_USER.id,
-      opportunity_id: oppId(2),
+      opportunity_id: oppId(11),
       package_id: null,
-      title: "Digital Futures Fellowship",
-      organization: "Nordic Tech Council",
+      title: "Excellence Scholarship & Opportunity Programme (ESOP)",
+      organization: "ETH Zurich",
       status: "accepted",
       status_history: [
         { status: "preparing", changed_at: "2026-10-15T10:00:00.000Z" },
@@ -149,7 +149,7 @@ export function createSeedEvents(): ApplicationEvent[] {
       user_id: DEMO_USER.id,
       type: "interview",
       event_at: offsetDateTimeISO(2, 14, 0), // Due in 2 days
-      note: "Technical & behavioral interview with Shieldwork engineering panel.",
+      note: "Selection interview for the Fulbright Egyptian Student Program.",
       created_at: "2026-12-13T15:05:00.000Z",
     },
     {
@@ -158,7 +158,7 @@ export function createSeedEvents(): ApplicationEvent[] {
       user_id: DEMO_USER.id,
       type: "follow_up",
       event_at: offsetDateTimeISO(4, 11, 0), // Due in 4 days
-      note: "Follow up with Northwind HR on coding assessment schedule.",
+      note: "Follow up with the CERN Summer Student Programme team on the selection timeline.",
       created_at: "2026-12-12T09:00:00.000Z",
     },
     {
@@ -176,7 +176,7 @@ export function createSeedEvents(): ApplicationEvent[] {
       user_id: DEMO_USER.id,
       type: "interview",
       event_at: offsetDateTimeISO(12, 15, 0),
-      note: "Initial screening call with Helix Labs hiring manager.",
+      note: "Initial screening call with the Google recruiter.",
       created_at: "2026-12-11T12:00:00.000Z",
     },
   ];

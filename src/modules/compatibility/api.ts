@@ -13,7 +13,7 @@ import type { CompatibilityResult, Opportunity, Profile } from "@/types";
 export type { RequiredDocumentsCheck };
 
 /**
- * Compatibility for every non-expired opportunity, sorted by tier then nearest deadline.
+ * Compatibility for every opportunity (including expired), sorted by tier then nearest deadline.
  * A null profile yields "needs_info" results (nothing can be checked yet), never "not_compatible".
  */
 export function getCompatibilityResults(profile: Profile | null, opportunities: Opportunity[]): CompatibilityResult[] {

@@ -189,14 +189,14 @@ export function compareTierThenDeadline(
   return TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.deadline.localeCompare(b.deadline);
 }
 
-/** Expired opportunities are excluded. Default order: tier, then nearest deadline. */
+/** All opportunities (including expired) are evaluated. Default order: tier, then nearest deadline. */
 export function getCompatibilityResults(
   profile: Profile | null,
   opportunities: Opportunity[],
-  today: string,
+  _today: string,
 ): CompatibilityResult[] {
+  void _today;
   return opportunities
-    .filter((opp) => !isExpired(opp, today))
     .map((opp) => ({ result: evaluateOpportunity(profile, opp), deadline: opp.deadline }))
     .sort((a, b) => compareTierThenDeadline({ tier: a.result.tier, deadline: a.deadline }, { tier: b.result.tier, deadline: b.deadline }))
     .map(({ result }) => result);

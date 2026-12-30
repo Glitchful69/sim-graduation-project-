@@ -102,7 +102,7 @@ export function OpportunityDetail({ id }: { id: string }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              {!expired && <TierBadge tier={result.tier} />}
+              <TierBadge tier={result.tier} />
               <Badge>{OPPORTUNITY_TYPE_LABELS[opportunity.type]}</Badge>
               <Badge tone="blue">{TARGET_LEVEL_LABELS[opportunity.academic_level]}</Badge>
               <Badge>{FIELD_LABELS[opportunity.field]}</Badge>
@@ -130,40 +130,40 @@ export function OpportunityDetail({ id }: { id: string }) {
         {saved.error && <ErrorNotice title={saved.error} />}
       </Card>
 
-      {expired ? (
+      {expired && (
         <Card className="border-amber-200 bg-amber-50 text-sm text-amber-900">
-          The deadline for this opportunity has passed, so it no longer appears in your list and is not checked against
-          your profile.
-        </Card>
-      ) : (
-        <Card className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-base font-semibold text-slate-900">Your compatibility</h2>
-            <TierBadge tier={result.tier} />
-          </div>
-          <p className="text-sm text-slate-600">{TIER_DESCRIPTIONS[result.tier]}</p>
-
-          <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-            {result.results.map((r, i) => (
-              <li key={i} className="flex items-start gap-3 p-3">
-                <StatusIcon status={r.status} className="mt-0.5" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900">{requirementLabel(r.requirement, opportunity)}</p>
-                  <p className="text-sm text-slate-600">{r.message}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {hasUnknown && (
-            <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline">
-              <UserRound size={15} /> Add the missing information to your profile
-            </Link>
-          )}
-
-          <ExplainPanel opportunity={opportunity} result={result} />
+          The deadline for this opportunity has passed. You can still review its requirements and compatibility below
+          for reference.
         </Card>
       )}
+
+      <Card className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="text-base font-semibold text-slate-900">Your compatibility</h2>
+          <TierBadge tier={result.tier} />
+        </div>
+        <p className="text-sm text-slate-600">{TIER_DESCRIPTIONS[result.tier]}</p>
+
+        <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+          {result.results.map((r, i) => (
+            <li key={i} className="flex items-start gap-3 p-3">
+              <StatusIcon status={r.status} className="mt-0.5" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-slate-900">{requirementLabel(r.requirement, opportunity)}</p>
+                <p className="text-sm text-slate-600">{r.message}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {hasUnknown && (
+          <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline">
+            <UserRound size={15} /> Add the missing information to your profile
+          </Link>
+        )}
+
+        <ExplainPanel opportunity={opportunity} result={result} />
+      </Card>
 
       <RequiredDocumentsCheck opportunity={opportunity} />
     </div>
