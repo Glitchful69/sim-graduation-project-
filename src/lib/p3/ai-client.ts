@@ -46,7 +46,8 @@ function friendlyHttpError(status: number, serverMessage?: string): string {
 
 export function aiErrorTitle(error: AiRequestError, fallback: string): string {
   if (error.status === 401 || error.code === "unauthorized") return "Sign in required";
-  if (error.status === 429 || error.code === "quota_exceeded") return "Daily limit reached";
+  if (error.code === "quota_exceeded") return "Daily limit reached";
+  if (error.status === 429) return "AI provider rate limit";
   if (error.status === 503) return "AI service unavailable";
   if (error.status === 422) return "Unreadable document";
   return fallback;

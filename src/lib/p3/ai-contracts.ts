@@ -70,6 +70,49 @@ export const letterRequestSchema = z.object({
   }),
 });
 export type LetterRequest = z.infer<typeof letterRequestSchema>;
+export const LETTER_TONES = ["academic_formal", "enthusiastic_driven", "concise_direct"] as const;
+export type LetterTone = (typeof LETTER_TONES)[number];
+export const LETTER_TONE_LABELS: Record<LetterTone, string> = {
+  academic_formal: "Academic & Formal",
+  enthusiastic_driven: "Enthusiastic & Driven",
+  concise_direct: "Concise & Direct",
+};
+
+export const tailoredLetterRequestSchema = z.object({
+  mode: z.literal("tailored"),
+  tone: z.enum(LETTER_TONES).default("academic_formal"),
+  opportunity: z.object({
+    id: z.string().trim().min(1).max(100).optional(),
+    title: z.string().trim().min(1, "Please select an opportunity.").max(240),
+    organization: z.string().trim().min(1).max(240),
+    type: z.enum(OPPORTUNITY_TYPES),
+    academic_level: z.enum(TARGET_LEVELS),
+    field: z.enum(FIELDS),
+    country: z.string().trim().max(120).optional(),
+    deadline: z.string().trim().max(40).optional(),
+    requirements: z.array(z.string().trim().min(1).max(300)).max(20).optional(),
+    preferred_qualifications: z.array(z.string().trim().min(1).max(400)).max(15).optional(),
+  }),
+  profile: z.object({
+    full_name: z.string().trim().max(120).optional(),
+    university: z.string().trim().max(160).optional(),
+    major: z.string().trim().max(160).optional(),
+    gpa: z.string().trim().max(60).optional(),
+    current_level: z.string().trim().max(80).optional(),
+    target_level: z.string().trim().max(80).optional(),
+    nationality: z.string().trim().max(100).optional(),
+    languages: z.array(z.string().trim().min(1).max(120)).max(15).optional(),
+    skills: z.array(z.string().trim().min(1).max(100)).max(40).optional(),
+    experiences: z.array(z.string().trim().min(1).max(400)).max(15).optional(),
+    career_objective: z.string().trim().max(MAX_ANSWER_CHARS).optional(),
+  }),
+  personal_highlight: z.string().trim().max(MAX_ANSWER_CHARS).optional(),
+});
+export type TailoredLetterRequest = z.infer<typeof tailoredLetterRequestSchema>;
+
+export const letterApiRequestSchema = z.union([tailoredLetterRequestSchema, letterRequestSchema]);
+export type LetterApiRequest = z.infer<typeof letterApiRequestSchema>;
+
 export interface LetterResponse {
   text: string;
   demo: boolean; // true when AI_MODE=mock (canned letter)
