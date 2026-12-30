@@ -164,13 +164,23 @@ export function LetterResult({
             <Spinner /> Loading your packages…
           </div>
         ) : packages.length === 0 ? (
-          <p className="text-sm text-slate-600">
-            You don&apos;t have any application packages yet.{" "}
-            <Link href="/workspace" className="font-medium text-indigo-600 hover:underline">
-              Create one in My Applications
-            </Link>
-            , then come back to save this letter. Your text stays here while this page is open.
-          </p>
+          <div className="space-y-2 text-sm text-slate-600">
+            <p>
+              You don&apos;t have any application packages yet.{" "}
+              <Link
+                href="/workspace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-indigo-600 hover:underline"
+              >
+                Create one in My Applications
+              </Link>{" "}
+              (opens in a new tab), then refresh below so you don&apos;t lose this letter.
+            </p>
+            <Button type="button" variant="secondary" onClick={loadPackages}>
+              Refresh packages
+            </Button>
+          </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
             <Input label="Document title" name="letter-title" value={title} maxLength={150} onChange={(e) => setTitle(e.target.value)} />

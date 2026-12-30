@@ -29,7 +29,7 @@ export function AiReview() {
   const [selectedId, setSelectedId] = useState("");
   const [consent, setConsent] = useState(false);
   const [running, setRunning] = useState(false);
-  const [runError, setRunError] = useState<AiRequestError | null>(null);
+  const [runError, setRunError] = useState<{ docId: string; error: AiRequestError } | null>(null);
   const [review, setReview] = useState<{ docId: string; data: ReviewResponse } | null>(null);
 
   const load = useCallback(async () => {
@@ -50,12 +50,14 @@ export function AiReview() {
   const selected = useMemo(() => documents?.find((d) => d.id === selectedId) ?? null, [documents, selectedId]);
   const reviewable = selected ? isReviewable(selected.doc_type) : false;
   const text = useMemo(() => (selected && reviewable ? documentReviewText(selected) : null), [selected, reviewable]);
-  const willTruncate = (text?.length ?? 0) > MAX_REVIEW_CHARS;
+  const willTruncate = (text?.trim().length ?? 0) > MAX_REVIEW_CHARS;
   const canRun = !!selected && reviewable && !!text && consent && !running;
   const shownReview = review && review.docId === selectedId ? review.data : null;
+  const shownError = runError && runError.docId === selectedId ? runError.error : null;
 
   const run = async () => {
     if (!selected || !text || !isReviewable(selected.doc_type)) return;
+    const docId = selected.id;
     setRunning(true);
     setRunError(null);
     try {
@@ -65,9 +67,10 @@ export function AiReview() {
         doc_type: selected.doc_type,
         text: reviewText,
       } satisfies ReviewRequest);
-      setReview({ docId: selected.id, data: { ...data, truncated: data.truncated || clientTruncated } });
+      setReview({ docId, data: { ...data, truncated: data.truncated || clientTruncated } });
     } catch (err) {
-      setRunError(err instanceof AiRequestError ? err : new AiRequestError("The review failed.", 0));
+      const aiErr = err instanceof AiRequestError ? err : new AiRequestError("The review failed.", 0);
+      setRunError({ docId, error: aiErr });
     } finally {
       setRunning(false);
     }
@@ -120,6 +123,7 @@ export function AiReview() {
               disabled={running}
               onChange={(e) => {
                 setSelectedId(e.target.value);
+                setConsent(false);
                 setRunError(null);
               }}
             />
@@ -180,11 +184,11 @@ export function AiReview() {
                   </label>
                 </div>
 
-                {runError && (
+                {shownError && (
                   <ErrorNotice
-                    title={aiErrorTitle(runError, "The review didn't complete")}
-                    message={runError.message}
-                    onRetry={runError.retryable ? run : undefined}
+                    title={aiErrorTitle(shownError, "The review didn't complete")}
+                    message={shownError.message}
+                    onRetry={shownError.retryable ? run : undefined}
                   />
                 )}
 

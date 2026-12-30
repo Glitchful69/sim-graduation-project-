@@ -24,9 +24,9 @@ const LIMIT_ENV_KEYS: Record<AiKind, string> = {
 
 function limitFor(kind: AiKind): number {
   const raw = process.env[LIMIT_ENV_KEYS[kind]];
-  if (raw) {
+  if (raw !== undefined && raw.trim() !== "") {
     const parsed = Number.parseInt(raw, 10);
-    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    if (Number.isFinite(parsed) && parsed >= 0) return parsed;
   }
   return AI_DAILY_LIMITS[kind];
 }
