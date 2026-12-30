@@ -10,32 +10,32 @@ export const SEED_PACKAGES: ApplicationPackage[] = [
   {
     id: pkgId(1),
     user_id: DEMO_USER.id,
-    name: "Orion Global Excellence MSc",
-    opportunity_id: oppId(1),
+    name: "Gates Cambridge Scholarship",
+    opportunity_id: oppId(8),
     created_at: "2026-12-02T09:00:00.000Z",
     updated_at: "2026-12-10T14:20:00.000Z",
   },
   {
     id: pkgId(2),
     user_id: DEMO_USER.id,
-    name: "Helix Labs SWE Internship",
-    opportunity_id: oppId(3),
+    name: "Google Student Internships",
+    opportunity_id: oppId(20),
     created_at: "2026-12-05T11:30:00.000Z",
     updated_at: "2026-12-11T16:45:00.000Z",
   },
   {
     id: pkgId(3),
     user_id: DEMO_USER.id,
-    name: "Northwind Data Science Internship",
-    opportunity_id: oppId(9),
+    name: "CERN Summer Student Programme",
+    opportunity_id: oppId(18),
     created_at: "2026-12-08T08:15:00.000Z",
     updated_at: "2026-12-12T10:00:00.000Z",
   },
   {
     id: pkgId(4),
     user_id: DEMO_USER.id,
-    name: "Horizon Leaders Scholarship",
-    opportunity_id: oppId(16),
+    name: "Stipendium Hungaricum",
+    opportunity_id: oppId(4),
     created_at: "2026-12-10T13:00:00.000Z",
     updated_at: "2026-12-14T17:10:00.000Z",
   },
@@ -146,21 +146,21 @@ const SWE_CV_CONTENT: CvContent = {
   ],
 };
 
-const ORION_LETTER_CONTENT: LetterContent = {
+const GATES_LETTER_CONTENT: LetterContent = {
   field: "computer_science",
   answers: {
-    q1: "Global Excellence Master's Scholarship at Orion Foundation",
+    q1: "Gates Cambridge Scholarship at the Gates Cambridge Trust",
     q2: "Specialize in applied machine learning for accessible educational tools",
     q3: "Undergraduate research on Arabic text classification at Cairo University AI Lab",
   },
   text: [
-    "Dear Orion Foundation Selection Committee,",
+    "Dear Gates Cambridge Trust Selection Committee,",
     "",
-    "I am writing to apply for the Global Excellence Master's Scholarship in Computer Science. During my undergraduate studies at Cairo University, where I maintained a 3.4/4.0 GPA, I combined rigorous systems coursework with hands-on research in applied machine learning.",
+    "I am writing to apply for the Gates Cambridge Scholarship in Computer Science. During my undergraduate studies at Cairo University, where I maintained a 3.4/4.0 GPA, I combined rigorous systems coursework with hands-on research in applied machine learning.",
     "",
     "As an Undergraduate Research Assistant at the Cairo University AI Lab, I benchmarked text classification models on Arabic news datasets, while my software internship at Pyramid Soft strengthened my ability to turn models and data pipelines into dependable user-facing software.",
     "",
-    "With the support of the Orion Foundation, I aim to pursue graduate research on accessible educational technology and bring practical AI tools back to underserved classrooms.",
+    "With the support of the Gates Cambridge Trust, I aim to pursue graduate research on accessible educational technology and bring practical AI tools back to underserved classrooms.",
     "",
     "Sincerely,",
     "Nour Hassan",
@@ -168,7 +168,7 @@ const ORION_LETTER_CONTENT: LetterContent = {
 };
 
 export const SEED_DOCUMENTS: Document[] = [
-  // Package 1: Orion Global Excellence MSc (cv, motivation_letter, transcript — complete!)
+  // Package 1: Gates Cambridge Scholarship (cv, motivation_letter, transcript — complete!)
   {
     id: docId(1),
     user_id: DEMO_USER.id,
@@ -189,11 +189,11 @@ export const SEED_DOCUMENTS: Document[] = [
     package_id: pkgId(1),
     doc_type: "motivation_letter",
     source: "generated",
-    title: "Orion Scholarship Motivation Letter",
+    title: "Gates Cambridge Motivation Letter",
     storage_path: null,
     file_size: null,
     extracted_text: null,
-    content: ORION_LETTER_CONTENT,
+    content: GATES_LETTER_CONTENT,
     created_at: "2026-12-04T15:30:00.000Z",
     updated_at: "2026-12-09T11:20:00.000Z",
   },
@@ -213,7 +213,7 @@ export const SEED_DOCUMENTS: Document[] = [
     updated_at: "2026-12-05T09:15:00.000Z",
   },
 
-  // Package 2: Helix Labs SWE Internship (cv attached; missing motivation_letter)
+  // Package 2: Google Student Internships (cv attached; missing transcript)
   {
     id: docId(4),
     user_id: DEMO_USER.id,
@@ -229,18 +229,18 @@ export const SEED_DOCUMENTS: Document[] = [
     updated_at: "2026-12-11T16:40:00.000Z",
   },
 
-  // Package 3: Northwind Data Science Internship (uploaded motivation_letter + language_certificate; missing cv)
+  // Package 3: CERN Summer Student Programme (uploaded motivation_letter + language_certificate; missing cv)
   {
     id: docId(5),
     user_id: DEMO_USER.id,
     package_id: pkgId(3),
     doc_type: "motivation_letter",
     source: "uploaded",
-    title: "Northwind_Cover_Letter.pdf",
+    title: "CERN_Cover_Letter.pdf",
     storage_path: `${DEMO_USER.id}/seed-northwind-letter.pdf`,
     file_size: 142080,
     extracted_text:
-      "Dear Northwind Analytics Team, I am applying for the Data Science Internship. With experience in Python, SQL, and ML model evaluation, I look forward to contributing to your analytics projects.",
+      "Dear CERN Summer Student Programme Team, I am applying for the CERN Summer Student Programme. With experience in Python, SQL, and ML model evaluation, I look forward to contributing to the programme's projects.",
     content: null,
     created_at: "2026-12-08T09:00:00.000Z",
     updated_at: "2026-12-08T09:00:00.000Z",
@@ -261,7 +261,7 @@ export const SEED_DOCUMENTS: Document[] = [
     updated_at: "2026-12-09T10:20:00.000Z",
   },
 
-  // Package 4: Horizon Leaders Scholarship (passport + transcript; missing cv & motivation_letter)
+  // Package 4: Stipendium Hungaricum (passport + transcript; missing motivation_letter & language_certificate)
   {
     id: docId(7),
     user_id: DEMO_USER.id,
