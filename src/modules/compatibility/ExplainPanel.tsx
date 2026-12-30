@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Button, Spinner } from "@/components/ui";
-import { AiRequestError, postAi } from "@/lib/p3/ai-client";
+import { aiErrorTitle, AiRequestError, postAi } from "@/lib/p3/ai-client";
 import type { ExplainRequest, ExplainResponse } from "@/lib/p3/ai-contracts";
 import { requirementLabel } from "@/lib/p3/eligibility";
 import type { CompatibilityResult, Opportunity } from "@/types";
@@ -65,7 +65,7 @@ export function ExplainPanel({ opportunity, result }: { opportunity: Opportunity
       )}
       {current.status === "error" && (
         <ErrorNotice
-          title="We couldn't explain this result"
+          title={aiErrorTitle(current.error, "We couldn't explain this result")}
           message={current.error.message}
           onRetry={current.error.retryable ? run : undefined}
         />

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PenLine } from "lucide-react";
 import { Button, Card, Select, Spinner } from "@/components/ui";
 import { FIELD_LABELS, toOptions, type Field } from "@/lib/enums";
-import { AiRequestError, postAi } from "@/lib/p3/ai-client";
+import { aiErrorTitle, AiRequestError, postAi } from "@/lib/p3/ai-client";
 import { MAX_ANSWER_CHARS, type LetterRequest, type LetterResponse } from "@/lib/p3/ai-contracts";
 import {
   ABROAD_KEY,
@@ -180,6 +180,7 @@ export function LetterAssistant() {
           name="letter-field"
           options={toOptions(FIELD_LABELS)}
           value={field}
+          disabled={generating}
           onChange={(e) => setField(e.target.value as Field)}
           className="max-w-sm"
         />
@@ -263,7 +264,7 @@ export function LetterAssistant() {
           )}
           {genError && (
             <ErrorNotice
-              title="We couldn't generate your letter"
+              title={aiErrorTitle(genError, "We couldn't generate your letter")}
               message={genError.message}
               onRetry={genError.retryable ? generate : undefined}
             />

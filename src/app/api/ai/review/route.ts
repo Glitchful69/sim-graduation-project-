@@ -3,7 +3,7 @@
 // · prompt forbids fabrication · daily limit · one automatic retry (inside generateJson) · output validated.
 // AI_MODE=mock returns simulated output (demo: true -> "Demo simulation" label in the UI).
 import { isAiLive } from "@/lib/data-mode";
-import { generateJson } from "@/lib/gemini";
+import { GeminiConfigError, generateJson } from "@/lib/gemini";
 import {
   AI_REVIEW_ONLY_MESSAGE,
   isReviewable,
@@ -14,7 +14,17 @@ import {
 import { buildReviewPrompt, reviewSystemPrompt } from "@/lib/p3/prompts";
 import { normalizeReview, redactContactDetails } from "@/lib/p3/review-utils";
 import { demoReview } from "@/lib/p3/templates";
-import { AI_UNAVAILABLE, aiError, handle, readBody, requireUser, takeQuota } from "../_lib/http";
+import {
+  AI_NOT_CONFIGURED,
+  AI_UNAVAILABLE,
+  aiError,
+  handle,
+  readBody,
+  requireGeminiConfig,
+  requireUser,
+  safeErrorSummary,
+  takeQuota,
+} from "../_lib/http";
 
 export async function POST(req: Request) {
   return handle(async () => {
@@ -27,6 +37,12 @@ export async function POST(req: Request) {
     if (!isReviewable(doc_type)) return aiError(400, "not_reviewable", AI_REVIEW_ONLY_MESSAGE);
 
     const { text, truncated } = truncateForReview(redactContactDetails(body.data.text));
+    if (!text) return aiError(400, "invalid_request", "This document has no readable text to review.");
+
+    if (isAiLive) {
+      const cfg = requireGeminiConfig();
+      if (!cfg.ok) return cfg.response;
+    }
 
     const quota = await takeQuota(user.userId, "review");
     if (!quota.ok) return quota.response;
@@ -42,7 +58,8 @@ export async function POST(req: Request) {
       if (!review) return aiError(502, "ai_failed", "The AI returned an unexpected answer. Please try again.");
       return Response.json({ ...review, demo: false, truncated } satisfies ReviewResponse);
     } catch (err) {
-      console.error("[api/ai/review]", err);
+      if (err instanceof GeminiConfigError) return aiError(503, "ai_failed", AI_NOT_CONFIGURED);
+      console.error("[api/ai/review]", safeErrorSummary(err));
       return aiError(502, "ai_failed", AI_UNAVAILABLE);
     }
   });

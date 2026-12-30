@@ -1,15 +1,15 @@
 // OWNER: P3. POST /api/ai/explain: plain-language explanation of an ALREADY COMPUTED compatibility result.
 // The AI never changes the tier: the tier is re-derived from the statuses here, echoed back unchanged,
 // and the UI always shows the engine's tier, never anything the AI says.
-// AI_MODE=mock, quota reached, or any AI error -> template explanation (source: "template").
+// AI_MODE=mock, missing key, quota reached, or any AI error -> template explanation (source: "template").
 import { isAiLive } from "@/lib/data-mode";
-import { generateText } from "@/lib/gemini";
+import { generateText, isGeminiConfigured } from "@/lib/gemini";
 import { consumeAiQuota } from "@/lib/ai-limit";
 import { tierFor } from "@/lib/p3/eligibility";
 import { explainRequestSchema, type ExplainResponse } from "@/lib/p3/ai-contracts";
 import { buildExplainPrompt, EXPLAIN_SYSTEM } from "@/lib/p3/prompts";
 import { explainTemplate } from "@/lib/p3/templates";
-import { aiError, handle, readBody, requireUser } from "../_lib/http";
+import { aiError, handle, readBody, requireUser, safeErrorSummary } from "../_lib/http";
 
 export async function POST(req: Request) {
   return handle(async () => {
@@ -27,6 +27,11 @@ export async function POST(req: Request) {
       Response.json({ explanation: explainTemplate(input), tier, source: "template" } satisfies ExplainResponse);
 
     if (!isAiLive) return template();
+    if (!isGeminiConfigured()) {
+      console.error("[api/ai/explain] GEMINI_API_KEY is not set; falling back to template");
+      return template();
+    }
+
     const quota = await consumeAiQuota(user.userId, "explain");
     if (!quota.ok) return template(); // explanations degrade gracefully instead of failing
 
@@ -35,7 +40,7 @@ export async function POST(req: Request) {
       if (!text) return template();
       return Response.json({ explanation: text.slice(0, 2000), tier, source: "ai" } satisfies ExplainResponse);
     } catch (err) {
-      console.error("[api/ai/explain] falling back to template:", err);
+      console.error("[api/ai/explain] falling back to template:", safeErrorSummary(err));
       return template();
     }
   });

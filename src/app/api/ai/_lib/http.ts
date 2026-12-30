@@ -2,6 +2,7 @@
 // The leading underscore keeps this folder out of Next.js routing.
 import type { z } from "zod";
 import { consumeAiQuota, type AiKind } from "@/lib/ai-limit";
+import { isGeminiConfigured, sanitizeErrorMessage } from "@/lib/gemini";
 import { getServerUserId } from "@/lib/supabase/server";
 import type { AiErrorBody } from "@/lib/p3/ai-contracts";
 
@@ -10,6 +11,25 @@ export function aiError(status: number, code: AiErrorBody["code"], error: string
 }
 
 export const AI_UNAVAILABLE = "The AI service is unavailable right now. Please try again in a moment.";
+export const AI_NOT_CONFIGURED = "The AI service is not configured. Please set GEMINI_API_KEY on the server.";
+
+const QUOTA_LABELS: Record<AiKind, string> = {
+  letter: "motivation letter generations",
+  review: "document reviews",
+  explain: "eligibility explanations",
+};
+
+/** Safe error summary for server logs: strips potential API keys and never dumps raw payloads. */
+export function safeErrorSummary(err: unknown): string {
+  return sanitizeErrorMessage(err);
+}
+
+/** Ensures GEMINI_API_KEY is configured before calling Gemini or consuming live quota. */
+export function requireGeminiConfig(): { ok: true } | { ok: false; response: Response } {
+  return isGeminiConfigured()
+    ? { ok: true }
+    : { ok: false, response: aiError(503, "ai_failed", AI_NOT_CONFIGURED) };
+}
 
 /** Parses and validates the JSON body. Returns the data, or a 400 response to send back. */
 export async function readBody<S extends z.ZodType>(
@@ -38,7 +58,7 @@ export async function requireUser(): Promise<{ ok: true; userId: string } | { ok
     : { ok: false, response: aiError(401, "unauthorized", "Please sign in to use AI features.") };
 }
 
-/** Records one AI use against the daily limit, or returns a 429 response when the limit is reached. */
+/** Records one AI use against the per-feature daily limit, or returns a 429 response when reached. */
 export async function takeQuota(userId: string, kind: AiKind): Promise<{ ok: true } | { ok: false; response: Response }> {
   const quota = await consumeAiQuota(userId, kind);
   return quota.ok
@@ -48,7 +68,7 @@ export async function takeQuota(userId: string, kind: AiKind): Promise<{ ok: tru
         response: aiError(
           429,
           "quota_exceeded",
-          `You've reached today's limit of ${quota.limit} AI requests. Please try again tomorrow.`,
+          `You've reached today's limit of ${quota.limit} ${QUOTA_LABELS[kind]}. Please try again tomorrow.`,
         ),
       };
 }
@@ -58,7 +78,7 @@ export async function handle(fn: () => Promise<Response>): Promise<Response> {
   try {
     return await fn();
   } catch (err) {
-    console.error("[api/ai]", err);
+    console.error("[api/ai]", safeErrorSummary(err));
     return aiError(500, "server_error", "Something went wrong on our side. Please try again.");
   }
 }
