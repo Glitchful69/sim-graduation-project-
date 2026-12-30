@@ -161,6 +161,7 @@ const TEAM: TeamMember[] = [
     contribution: "Built My Applications, the CV builder and the application tracker.",
     photo: "/team/abdullah-bereket.jpg",
     github: "https://github.com/AbdullahBereket",
+    linkedin: "https://www.linkedin.com/in/abdullah-bereket-971bba269/",
   },
   {
     name: "Anas Hlal",
