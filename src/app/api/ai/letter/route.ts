@@ -3,7 +3,7 @@
 // - tailored Specialized Motivation Letter payload (mode: "tailored").
 // AI_MODE=mock returns a canned letter built from the inputs (demo: true). Daily limit enforced in both modes.
 import { isAiLive } from "@/lib/data-mode";
-import { GeminiConfigError, generateText } from "@/lib/gemini";
+import { generateText } from "@/lib/gemini";
 import {
   letterApiRequestSchema,
   MAX_LETTER_CHARS,
@@ -15,14 +15,13 @@ import { requiredKeys } from "@/lib/p3/letter-questions";
 import { buildLetterPrompt, buildTailoredLetterPrompt, LETTER_SYSTEM, TAILORED_LETTER_SYSTEM } from "@/lib/p3/prompts";
 import { demoLetter, demoTailoredLetter } from "@/lib/p3/templates";
 import {
-  AI_NOT_CONFIGURED,
   AI_UNAVAILABLE,
   aiError,
+  geminiErrorResponse,
   handle,
   readBody,
   requireGeminiConfig,
   requireUser,
-  safeErrorSummary,
   takeQuota,
   toPlainText,
 } from "../_lib/http";
@@ -67,9 +66,7 @@ export async function POST(req: Request) {
       if (!text) return aiError(502, "ai_failed", AI_UNAVAILABLE);
       return Response.json({ text: text.slice(0, MAX_LETTER_CHARS), demo: false } satisfies LetterResponse);
     } catch (err) {
-      if (err instanceof GeminiConfigError) return aiError(503, "ai_failed", AI_NOT_CONFIGURED);
-      console.error("[api/ai/letter]", safeErrorSummary(err));
-      return aiError(502, "ai_failed", AI_UNAVAILABLE);
+      return geminiErrorResponse("[api/ai/letter]", err);
     }
   });
 }

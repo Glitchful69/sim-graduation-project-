@@ -2,7 +2,13 @@
 // The leading underscore keeps this folder out of Next.js routing.
 import type { z } from "zod";
 import { consumeAiQuota, type AiKind } from "@/lib/ai-limit";
-import { isGeminiConfigured, sanitizeErrorMessage } from "@/lib/gemini";
+import {
+  DEFAULT_GEMINI_MODEL,
+  GeminiConfigError,
+  GeminiUpstreamError,
+  isGeminiConfigured,
+  sanitizeErrorMessage,
+} from "@/lib/gemini";
 import { getServerUserId } from "@/lib/supabase/server";
 import type { AiErrorBody } from "@/lib/p3/ai-contracts";
 
@@ -12,6 +18,57 @@ export function aiError(status: number, code: AiErrorBody["code"], error: string
 
 export const AI_UNAVAILABLE = "The AI service is unavailable right now. Please try again in a moment.";
 export const AI_NOT_CONFIGURED = "The AI service is not configured. Please set GEMINI_API_KEY on the server.";
+
+const isDev = process.env.NODE_ENV !== "production";
+
+/** Maps Gemini config, model, auth, rate-limit, and timeout errors to clear, safe HTTP responses. */
+export function geminiErrorResponse(routeLabel: string, err: unknown): Response {
+  if (err instanceof GeminiConfigError) {
+    return aiError(503, "ai_failed", AI_NOT_CONFIGURED);
+  }
+  console.error(routeLabel, safeErrorSummary(err));
+
+  if (err instanceof GeminiUpstreamError) {
+    switch (err.kind) {
+      case "auth":
+        return aiError(
+          503,
+          "ai_failed",
+          isDev
+            ? "Gemini API authentication failed (401/403). Check GEMINI_API_KEY in .env.local."
+            : AI_NOT_CONFIGURED,
+        );
+      case "model_not_found":
+        return aiError(
+          503,
+          "ai_failed",
+          isDev
+            ? `Configured Gemini model was not found (404). Set GEMINI_MODEL=${DEFAULT_GEMINI_MODEL} in .env.local.`
+            : AI_UNAVAILABLE,
+        );
+      case "rate_limit":
+        return aiError(
+          429,
+          "ai_failed",
+          "The AI provider is temporarily rate-limited. Please wait a minute and try again.",
+        );
+      case "timeout":
+        return aiError(
+          504,
+          "ai_failed",
+          "The AI service took too long to respond. Please try again in a moment.",
+        );
+      default:
+        return aiError(
+          502,
+          "ai_failed",
+          isDev ? `AI service error: ${err.message}` : AI_UNAVAILABLE,
+        );
+    }
+  }
+
+  return aiError(502, "ai_failed", isDev ? `AI service error: ${safeErrorSummary(err)}` : AI_UNAVAILABLE);
+}
 
 const QUOTA_LABELS: Record<AiKind, string> = {
   letter: "motivation letter generations",

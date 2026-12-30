@@ -1,7 +1,10 @@
 // OWNER: Person 1. Server-only Gemini wrapper (free tier). Used by /api/ai/* routes (Person 3).
 import { GoogleGenAI } from "@google/genai";
 
-const TIMEOUT_MS = 25_000;
+const TIMEOUT_MS = 45_000;
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
+export type GeminiErrorKind = "auth" | "model_not_found" | "rate_limit" | "timeout" | "upstream";
 
 export class GeminiConfigError extends Error {
   constructor(message = "GEMINI_API_KEY is not set") {
@@ -11,9 +14,14 @@ export class GeminiConfigError extends Error {
 }
 
 export class GeminiUpstreamError extends Error {
-  constructor(message = "Upstream Gemini request failed") {
+  readonly kind: GeminiErrorKind;
+  readonly status?: number;
+
+  constructor(message = "Upstream Gemini request failed", kind: GeminiErrorKind = "upstream", status?: number) {
     super(message);
     this.name = "GeminiUpstreamError";
+    this.kind = kind;
+    this.status = status;
   }
 }
 
@@ -27,9 +35,35 @@ export function sanitizeErrorMessage(err: unknown): string {
   const raw = err instanceof Error ? `${err.name}: ${err.message}` : "Unknown error";
   return raw
     .replace(/AIza[0-9A-Za-z_-]{10,}/g, "[redacted-key]")
+    .replace(/AQ\.[0-9A-Za-z._-]{10,}/g, "[redacted-key]")
     .replace(/([?&]key=)[^&\s]+/gi, "$1[redacted]")
     .replace(/(Bearer\s+)\S+/gi, "$1[redacted]")
-    .slice(0, 200);
+    .slice(0, 240);
+}
+
+function extractStatus(err: unknown): number | undefined {
+  if (err && typeof err === "object" && "status" in err && typeof err.status === "number") {
+    return err.status;
+  }
+  return undefined;
+}
+
+function classifyGeminiError(err: unknown): GeminiUpstreamError {
+  if (err instanceof GeminiUpstreamError) return err;
+  const status = extractStatus(err);
+  const summary = sanitizeErrorMessage(err);
+  const lower = summary.toLowerCase();
+
+  if (status === 401 || status === 403 || lower.includes("api_key_invalid") || lower.includes("api key not valid")) {
+    return new GeminiUpstreamError(summary, "auth", status);
+  }
+  if (status === 404 || lower.includes("not_found") || lower.includes("no longer available")) {
+    return new GeminiUpstreamError(summary, "model_not_found", status ?? 404);
+  }
+  if (status === 429 || lower.includes("resource_exhausted") || lower.includes("quota")) {
+    return new GeminiUpstreamError(summary, "rate_limit", status ?? 429);
+  }
+  return new GeminiUpstreamError(summary, "upstream", status);
 }
 
 function client(): GoogleGenAI {
@@ -40,7 +74,7 @@ function client(): GoogleGenAI {
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new GeminiUpstreamError("Gemini request timed out")), ms);
+    const t = setTimeout(() => reject(new GeminiUpstreamError("Gemini request timed out", "timeout", 504)), ms);
     p.then(
       (v) => {
         clearTimeout(t);
@@ -60,9 +94,8 @@ interface GenOptions {
   maxOutputTokens?: number;
 }
 
-async function call(prompt: string, opts: GenOptions): Promise<string> {
+async function callModel(model: string, prompt: string, opts: GenOptions): Promise<string> {
   const ai = client();
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
   let res;
   try {
     res = await withTimeout(
@@ -78,20 +111,45 @@ async function call(prompt: string, opts: GenOptions): Promise<string> {
       TIMEOUT_MS,
     );
   } catch (err) {
-    if (err instanceof GeminiConfigError || err instanceof GeminiUpstreamError) throw err;
-    throw new GeminiUpstreamError(sanitizeErrorMessage(err));
+    if (err instanceof GeminiConfigError) throw err;
+    throw classifyGeminiError(err);
   }
   const text = res.text;
-  if (!text) throw new GeminiUpstreamError("Empty Gemini response");
+  if (!text) throw new GeminiUpstreamError("Empty Gemini response", "upstream", 502);
   return text;
 }
 
-/** Retries once on transient/upstream errors; never retries missing configuration. */
+async function call(prompt: string, opts: GenOptions): Promise<string> {
+  const configured = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+  try {
+    return await callModel(configured, prompt, opts);
+  } catch (err) {
+    // If the configured model (e.g. deprecated gemini-2.5-flash) returns 404 NOT_FOUND,
+    // transparently fall back to DEFAULT_GEMINI_MODEL so live features keep working.
+    if (err instanceof GeminiUpstreamError && err.kind === "model_not_found" && configured !== DEFAULT_GEMINI_MODEL) {
+      console.warn(
+        `[gemini] Configured model "${configured}" returned 404; falling back to "${DEFAULT_GEMINI_MODEL}".`,
+      );
+      return await callModel(DEFAULT_GEMINI_MODEL, prompt, opts);
+    }
+    throw err;
+  }
+}
+
+function shouldRetry(err: unknown): boolean {
+  if (err instanceof GeminiConfigError) return false;
+  if (err instanceof GeminiUpstreamError) {
+    return err.kind === "upstream" || err.kind === "timeout";
+  }
+  return true;
+}
+
+/** Retries once on transient/upstream errors; never retries missing config, auth, 404 model, or 429 rate-limit errors. */
 export async function generateText(prompt: string, opts: GenOptions = {}): Promise<string> {
   try {
     return await call(prompt, opts);
   } catch (err) {
-    if (err instanceof GeminiConfigError) throw err;
+    if (!shouldRetry(err)) throw err;
     return await call(prompt, opts);
   }
 }
@@ -102,7 +160,7 @@ export async function generateJson<T>(prompt: string, opts: Omit<GenOptions, "js
   try {
     return await run();
   } catch (err) {
-    if (err instanceof GeminiConfigError) throw err;
+    if (!shouldRetry(err)) throw err;
     return await run();
   }
 }
