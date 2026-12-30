@@ -2,8 +2,8 @@
 import type { ReviewResult } from "./ai-contracts";
 
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
-// Phone-like runs. Only replaced when they contain 9+ digits, so dates and year ranges stay intact.
-const PHONE_LIKE = /\+?\d[\d\s().-]{7,}\d/g;
+// Phone-like runs. Only replaced on a single line when they contain 9+ digits, so dates and year ranges stay intact.
+const PHONE_LIKE = /\+?\d[\d \t().-]{7,}\d/g;
 
 /** Removes e-mail addresses and phone numbers before text is sent to the AI (minimal data). */
 export function redactContactDetails(text: string): string {

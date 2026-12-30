@@ -70,18 +70,22 @@ function assessMinGrade(p: Profile, req: Extract<Requirement, { kind: "min_grade
 }
 
 function assessLanguage(p: Profile, req: Extract<Requirement, { kind: "language" }>): Assessment {
-  const entry = (p.languages ?? []).find((l) => normalize(l.language ?? "") === normalize(req.language));
-  if (!entry) {
+  const matches = (p.languages ?? []).filter((l) => normalize(l.language ?? "") === normalize(req.language));
+  if (matches.length === 0) {
     return unknown(`Requires ${req.language} at ${req.min_cefr} or above. Add ${req.language} to your profile languages.`);
   }
-  const have = CEFR_LEVELS.indexOf(entry.cefr);
+  const ranked = matches
+    .map((entry) => ({ entry, index: CEFR_LEVELS.indexOf(entry.cefr) }))
+    .filter((item) => item.index >= 0)
+    .sort((a, b) => b.index - a.index);
   const need = CEFR_LEVELS.indexOf(req.min_cefr);
-  if (have < 0 || need < 0) {
+  if (ranked.length === 0 || need < 0) {
     return unknown(`Your ${req.language} level could not be compared with the required ${req.min_cefr}.`);
   }
-  return have >= need
-    ? met(`Your ${req.language} level (${entry.cefr}) meets the required ${req.min_cefr}.`)
-    : notMet(`Requires ${req.language} at ${req.min_cefr} or above; your level is ${entry.cefr}.`);
+  const best = ranked[0];
+  return best.index >= need
+    ? met(`Your ${req.language} level (${best.entry.cefr}) meets the required ${req.min_cefr}.`)
+    : notMet(`Requires ${req.language} at ${req.min_cefr} or above; your level is ${best.entry.cefr}.`);
 }
 
 function assessNationality(p: Profile, req: Extract<Requirement, { kind: "nationality" }>): Assessment {
