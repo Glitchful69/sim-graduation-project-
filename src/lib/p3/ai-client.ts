@@ -49,6 +49,7 @@ export function aiErrorTitle(error: AiRequestError, fallback: string): string {
   if (error.code === "quota_exceeded") return "Daily limit reached";
   if (error.status === 429) return "AI provider rate limit";
   if (error.status === 503) return "AI service unavailable";
+  if (error.status === 504) return "Request timed out";
   if (error.status === 422) return "Unreadable document";
   return fallback;
 }

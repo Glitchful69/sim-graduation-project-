@@ -168,7 +168,7 @@ export function DashboardView() {
         timestamp: s.created_at,
         label: `Saved ${opp?.title ?? "opportunity"}`,
         detail: opp?.organization ?? "Bookmarked opportunity",
-        href: "/compatibility",
+        href: opp ? `/compatibility/${opp.id}` : "/compatibility",
       });
     }
 
@@ -344,7 +344,12 @@ export function DashboardView() {
                       <Badge tone="neutral">{OPPORTUNITY_TYPE_LABELS[opp.type]}</Badge>
                       <span className="text-xs text-slate-500">{FIELD_LABELS[opp.field]}</span>
                     </div>
-                    <p className="truncate font-medium text-slate-900">{opp.title}</p>
+                    <Link
+                      href={`/compatibility/${opp.id}`}
+                      className="block truncate font-medium text-slate-900 hover:text-indigo-700"
+                    >
+                      {opp.title}
+                    </Link>
                     <p className="text-xs text-slate-500">{opp.organization}</p>
                   </div>
                   <div className="flex items-center gap-3">
@@ -352,7 +357,7 @@ export function DashboardView() {
                       Due {formatDateLabel(opp.deadline)}
                     </span>
                     <Link
-                      href="/compatibility"
+                      href={`/compatibility/${opp.id}`}
                       className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
                     >
                       Inspect

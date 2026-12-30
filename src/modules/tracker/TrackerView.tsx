@@ -110,6 +110,7 @@ export function TrackerView() {
   const [savingNotes, setSavingNotes] = useState(false);
   const [notesSavedNotice, setNotesSavedNotice] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [confirmingSubmission, setConfirmingSubmission] = useState(false);
 
   // Add event form
@@ -161,6 +162,7 @@ export function TrackerView() {
   useEffect(() => {
     setNotesDraft(selectedApp?.notes ?? "");
     setNotesSavedNotice(false);
+    setStatusNotice(null);
   }, [selectedApp?.id, selectedApp?.notes]);
 
   const selectedAppEvents = useMemo(
@@ -213,6 +215,13 @@ export function TrackerView() {
       setActionError("Title and organization are required.");
       return;
     }
+    if (newDeadline) {
+      const parsedDeadline = new Date(`${newDeadline}T00:00:00`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(newDeadline) || Number.isNaN(parsedDeadline.getTime())) {
+        setActionError("Please enter a valid deadline date.");
+        return;
+      }
+    }
 
     setCreatingApp(true);
     try {
@@ -242,12 +251,14 @@ export function TrackerView() {
   };
 
   const handleStatusChange = async (nextStatus: TrackerStatus) => {
-    if (!selectedApp || selectedApp.status === nextStatus) return;
+    if (!selectedApp || selectedApp.status === nextStatus || updatingStatus || confirmingSubmission) return;
     setActionError(null);
+    setStatusNotice(null);
     setUpdatingStatus(true);
     try {
       const updated = await updateStatus(selectedApp.id, nextStatus);
       setApplications((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+      setStatusNotice(`Status updated to ${TRACKER_STATUS_LABELS[updated.status]}.`);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Failed to update status.");
     } finally {
@@ -256,12 +267,14 @@ export function TrackerView() {
   };
 
   const handleConfirmSubmission = async () => {
-    if (!selectedApp) return;
+    if (!selectedApp || confirmingSubmission || updatingStatus) return;
     setActionError(null);
+    setStatusNotice(null);
     setConfirmingSubmission(true);
     try {
       const updated = await confirmSubmission(selectedApp.id);
       setApplications((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+      setStatusNotice("Submission confirmed.");
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Failed to confirm submission.");
     } finally {
@@ -525,11 +538,22 @@ export function TrackerView() {
         <div className="space-y-2.5 lg:col-span-5">
           {filteredApplications.length === 0 ? (
             <EmptyState
-              title="No applications match this filter"
+              title={applications.length === 0 ? "No tracked applications yet" : "No applications match this filter"}
               description={
                 applications.length === 0
-                  ? "Click 'Track application' above to start tracking your scholarships and internships."
-                  : "Try selecting a different status filter or 'All'."
+                  ? "Click 'Track application' to start tracking your scholarships and internships."
+                  : "Try selecting a different status filter or view all applications."
+              }
+              action={
+                applications.length === 0 ? (
+                  <Button type="button" onClick={() => setShowCreateForm(true)}>
+                    <Plus size={15} /> Track application
+                  </Button>
+                ) : (
+                  <Button type="button" variant="secondary" onClick={() => setStatusFilter("all")}>
+                    Show all applications
+                  </Button>
+                )
               }
             />
           ) : (
@@ -601,7 +625,7 @@ export function TrackerView() {
                 {!selectedApp.submitted_at && (
                   <Button
                     type="button"
-                    disabled={confirmingSubmission}
+                    disabled={confirmingSubmission || updatingStatus}
                     onClick={handleConfirmSubmission}
                   >
                     {confirmingSubmission ? (
@@ -616,13 +640,23 @@ export function TrackerView() {
 
               {/* Manual Status Update */}
               <div className="grid gap-4 sm:grid-cols-2">
-                <Select
-                  label="Update status"
-                  options={STATUS_OPTIONS}
-                  value={selectedApp.status}
-                  disabled={updatingStatus}
-                  onChange={(e) => handleStatusChange(e.target.value as TrackerStatus)}
-                />
+                <div className="space-y-1.5">
+                  <Select
+                    label="Update status"
+                    options={STATUS_OPTIONS}
+                    value={selectedApp.status}
+                    disabled={updatingStatus || confirmingSubmission}
+                    onChange={(e) => handleStatusChange(e.target.value as TrackerStatus)}
+                  />
+                  {updatingStatus && (
+                    <p className="text-xs text-slate-500">Updating status...</p>
+                  )}
+                  {!updatingStatus && statusNotice && (
+                    <p className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                      <CheckCircle2 size={13} /> {statusNotice}
+                    </p>
+                  )}
+                </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
                   <p className="font-semibold text-slate-800">Submission status</p>
                   <p className="mt-1">
@@ -752,7 +786,7 @@ export function TrackerView() {
                   <Clock size={15} className="text-slate-500" />
                   <span>Status History</span>
                 </div>
-                {selectedApp.status_history.length === 0 ? (
+                {!Array.isArray(selectedApp.status_history) || selectedApp.status_history.length === 0 ? (
                   <p className="text-xs text-slate-500">No status history recorded.</p>
                 ) : (
                   <ol className="space-y-1.5">

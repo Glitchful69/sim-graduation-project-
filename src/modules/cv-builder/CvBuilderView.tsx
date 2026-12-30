@@ -43,14 +43,20 @@ function emptyCvContent(): CvContent {
 }
 
 function normalizeCvContent(raw: Document["content"]): CvContent {
-  if (!raw || !("personal" in raw)) return emptyCvContent();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || !("personal" in raw)) {
+    return emptyCvContent();
+  }
+  const personal =
+    raw.personal && typeof raw.personal === "object" && !Array.isArray(raw.personal)
+      ? raw.personal
+      : null;
   return {
     personal: {
-      full_name: raw.personal?.full_name ?? "",
-      email: raw.personal?.email ?? "",
-      phone: raw.personal?.phone ?? "",
-      location: raw.personal?.location ?? "",
-      summary: raw.personal?.summary ?? "",
+      full_name: personal?.full_name ?? "",
+      email: personal?.email ?? "",
+      phone: personal?.phone ?? "",
+      location: personal?.location ?? "",
+      summary: personal?.summary ?? "",
     },
     education: Array.isArray(raw.education) ? raw.education.map((e) => ({ ...e })) : [],
     experience: Array.isArray(raw.experience) ? raw.experience.map((e) => ({ ...e })) : [],
@@ -58,6 +64,10 @@ function normalizeCvContent(raw: Document["content"]): CvContent {
     languages: Array.isArray(raw.languages) ? raw.languages.map((l) => ({ ...l })) : [],
     additional: Array.isArray(raw.additional) ? raw.additional.map((a) => ({ ...a })) : [],
   };
+}
+
+function serializeDraft(title: string, packageId: string, cv: CvContent): string {
+  return JSON.stringify({ title: title.trim(), packageId, cv });
 }
 
 export function CvBuilderView() {
@@ -79,12 +89,16 @@ export function CvBuilderView() {
   const [deleting, setDeleting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [savedSnapshot, setSavedSnapshot] = useState<string | null>(null);
 
   const selectCvDocument = useCallback((doc: Document) => {
+    const normalized = normalizeCvContent(doc.content);
+    const nextPkg = doc.package_id ?? "";
     setActiveDocId(doc.id);
     setTitle(doc.title);
-    setPackageId(doc.package_id ?? "");
-    setCv(normalizeCvContent(doc.content));
+    setPackageId(nextPkg);
+    setCv(normalized);
+    setSavedSnapshot(serializeDraft(doc.title, nextPkg, normalized));
     setStatusMessage(null);
     setActionError(null);
   }, []);
@@ -108,10 +122,12 @@ export function CvBuilderView() {
       if (initialDoc) {
         selectCvDocument(initialDoc);
       } else {
+        const blank = emptyCvContent();
         setActiveDocId(undefined);
         setTitle("My CV");
         setPackageId("");
-        setCv(emptyCvContent());
+        setCv(blank);
+        setSavedSnapshot(serializeDraft("My CV", "", blank));
       }
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : "Failed to load saved CVs.");
@@ -132,11 +148,19 @@ export function CvBuilderView() {
     [packages],
   );
 
+  const isDirty = useMemo(
+    () => savedSnapshot !== null && serializeDraft(title, packageId, cv) !== savedSnapshot,
+    [savedSnapshot, title, packageId, cv],
+  );
+
   const handleNewCv = () => {
+    const nextTitle = `CV ${savedCvs.length + 1}`;
+    const blank = emptyCvContent();
     setActiveDocId(undefined);
-    setTitle(`CV ${savedCvs.length + 1}`);
+    setTitle(nextTitle);
     setPackageId("");
-    setCv(emptyCvContent());
+    setCv(blank);
+    setSavedSnapshot(serializeDraft(nextTitle, "", blank));
     setStatusMessage(null);
     setActionError(null);
   };
@@ -182,7 +206,7 @@ export function CvBuilderView() {
           },
           education: importedEducation,
           experience:
-            profile.experiences.length > 0
+            Array.isArray(profile.experiences) && profile.experiences.length > 0
               ? profile.experiences.map((e) => ({
                   title: e.title,
                   organization: e.organization,
@@ -191,9 +215,9 @@ export function CvBuilderView() {
                   description: e.description ?? "",
                 }))
               : prev.experience,
-          skills: profile.skills.length > 0 ? [...profile.skills] : prev.skills,
+          skills: Array.isArray(profile.skills) && profile.skills.length > 0 ? [...profile.skills] : prev.skills,
           languages:
-            profile.languages.length > 0
+            Array.isArray(profile.languages) && profile.languages.length > 0
               ? profile.languages.map((l) => ({ language: l.language, cefr: l.cefr }))
               : prev.languages,
         };
@@ -230,6 +254,7 @@ export function CvBuilderView() {
         const exists = prev.some((d) => d.id === saved.id);
         return exists ? prev.map((d) => (d.id === saved.id ? saved : d)) : [saved, ...prev];
       });
+      setSavedSnapshot(serializeDraft(saved.title, saved.package_id ?? "", cv));
       setStatusMessage(`Saved "${saved.title}".`);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Could not save CV.");
@@ -304,13 +329,13 @@ export function CvBuilderView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="secondary" onClick={handleNewCv}>
+          <Button type="button" variant="secondary" disabled={saving || deleting} onClick={handleNewCv}>
             <FilePlus2 size={15} /> New CV
           </Button>
           <Button
             type="button"
             variant="secondary"
-            disabled={importing}
+            disabled={importing || saving || deleting}
             onClick={handleImportProfile}
           >
             <UserCheck size={15} /> {importing ? "Importing..." : "Import from profile"}
@@ -318,17 +343,18 @@ export function CvBuilderView() {
           <Button
             type="button"
             variant="secondary"
+            disabled={deleting}
             onClick={() => exportCvToPdf(cv, title)}
           >
             <Download size={15} /> Export PDF
           </Button>
-          <Button type="button" disabled={saving} onClick={handleSave}>
+          <Button type="button" disabled={saving || deleting} onClick={handleSave}>
             {saving ? (
               <Spinner className="h-4 w-4 border-white/40 border-t-white" />
             ) : (
               <Save size={15} />
             )}
-            Save CV
+            {saving ? "Saving..." : "Save CV"}
           </Button>
         </div>
       </div>
@@ -349,8 +375,9 @@ export function CvBuilderView() {
                   <button
                     key={doc.id}
                     type="button"
+                    disabled={saving || deleting}
                     onClick={() => selectCvDocument(doc)}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition disabled:opacity-50 ${
                       active
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
@@ -363,17 +390,26 @@ export function CvBuilderView() {
             )}
           </div>
 
-          {activeDocId && (
-            <Button
-              type="button"
-              variant="ghost"
-              className="px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
-              disabled={deleting}
-              onClick={handleDeleteActive}
-            >
-              <Trash2 size={14} /> {deleting ? "Deleting..." : "Delete saved CV"}
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {isDirty ? (
+              <Badge tone="amber">Unsaved changes</Badge>
+            ) : activeDocId ? (
+              <Badge tone="green">Saved</Badge>
+            ) : (
+              <Badge tone="neutral">Not saved yet</Badge>
+            )}
+            {activeDocId && (
+              <Button
+                type="button"
+                variant="ghost"
+                className="px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
+                disabled={deleting}
+                onClick={handleDeleteActive}
+              >
+                <Trash2 size={14} /> {deleting ? "Deleting..." : "Delete saved CV"}
+              </Button>
+            )}
+          </div>
         </div>
 
         <div className="grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
@@ -735,7 +771,11 @@ export function CvBuilderView() {
                   Add
                 </Button>
               </div>
-              {cv.skills.length > 0 && (
+              {cv.skills.length === 0 ? (
+                <p className="text-xs text-slate-500">
+                  No skills added yet. Empty sections are omitted from your CV preview and PDF.
+                </p>
+              ) : (
                 <div className="flex flex-wrap gap-2">
                   {cv.skills.map((skill) => (
                     <span
@@ -780,6 +820,12 @@ export function CvBuilderView() {
                 </Button>
               </div>
 
+              {cv.languages.length === 0 && (
+                <p className="text-xs text-slate-500">
+                  No languages added yet. Empty sections are omitted from your CV preview and PDF.
+                </p>
+              )}
+
               {cv.languages.map((lang, idx) => (
                 <div key={idx} className="flex flex-wrap items-end gap-2">
                   <div className="min-w-[160px] flex-1">
@@ -815,6 +861,7 @@ export function CvBuilderView() {
                   <Button
                     type="button"
                     variant="ghost"
+                    aria-label={`Remove ${lang.language.trim() || `language #${idx + 1}`}`}
                     className="px-2.5 py-2 text-xs text-red-600"
                     onClick={() =>
                       setCv((prev) => ({
@@ -823,7 +870,7 @@ export function CvBuilderView() {
                       }))
                     }
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={14} aria-hidden />
                   </Button>
                 </div>
               ))}

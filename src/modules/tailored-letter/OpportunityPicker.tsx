@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown, ChevronUp, Globe, Search, X } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
 import { FIELD_LABELS, OPPORTUNITY_TYPE_LABELS, TARGET_LEVEL_LABELS, type OpportunityType } from "@/lib/enums";
@@ -27,11 +27,36 @@ export function OpportunityPicker({
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [isOpen, setIsOpen] = useState(!selectedId);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   const selected = useMemo(
     () => opportunities.find((o) => o.id === selectedId) ?? null,
     [opportunities, selectedId],
   );
+
+  const showList = isOpen || !selected || query.trim().length > 0;
+
+  useEffect(() => {
+    if (isOpen && selected) {
+      searchInputRef.current?.focus();
+    }
+  }, [isOpen, selected]);
+
+  const handlePickerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Escape") return;
+    if (query.trim().length > 0) {
+      e.preventDefault();
+      setQuery("");
+      searchInputRef.current?.focus();
+      return;
+    }
+    if (selected && isOpen) {
+      e.preventDefault();
+      setIsOpen(false);
+      toggleButtonRef.current?.focus();
+    }
+  };
 
   const counts = useMemo(() => {
     let scholarship = 0;
@@ -71,8 +96,6 @@ export function OpportunityPicker({
     });
   }, [enriched, query, typeFilter]);
 
-  const showList = isOpen || !selected || query.trim().length > 0;
-
   return (
     <Card className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -84,10 +107,12 @@ export function OpportunityPicker({
         </div>
         {selected && (
           <button
+            ref={toggleButtonRef}
             type="button"
             disabled={disabled}
+            aria-expanded={showList}
             onClick={() => setIsOpen((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
           >
             {showList ? (
               <>
@@ -119,7 +144,7 @@ export function OpportunityPicker({
       )}
 
       {showList && (
-        <div className="space-y-3">
+        <div className="space-y-3" onKeyDown={handlePickerKeyDown}>
           <div className="relative">
             <Search
               size={16}
@@ -127,6 +152,7 @@ export function OpportunityPicker({
               aria-hidden
             />
             <input
+              ref={searchInputRef}
               type="text"
               value={query}
               disabled={disabled}

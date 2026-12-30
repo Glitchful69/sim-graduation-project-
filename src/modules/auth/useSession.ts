@@ -34,7 +34,16 @@ export function useSession(): SessionApi {
       .finally(() => active && setLoading(false));
     if (!isLive) return () => void (active = false);
     const { data } = getSupabase().auth.onAuthStateChange(() => {
-      getSessionUser().then((u) => active && setUser(u));
+      getSessionUser()
+        .then((u) => {
+          if (active) setUser(u);
+        })
+        .catch(() => {
+          if (active) setUser(null);
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
     });
     return () => {
       active = false;

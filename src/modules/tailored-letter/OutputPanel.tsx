@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, FileText, Info, RefreshCw } from "lucide-react";
 import { Badge, Button, Card, Spinner } from "@/components/ui";
 import { aiErrorTitle, type AiRequestError } from "@/lib/p3/ai-client";
@@ -33,12 +33,37 @@ export function OutputPanel({
   onRegenerate,
 }: OutputPanelProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const downloadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  const [downloaded, setDownloaded] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (downloadTimerRef.current) clearTimeout(downloadTimerRef.current);
+    };
+  }, []);
 
   const words = letterText.trim() ? letterText.trim().split(/\s+/).length : 0;
   const hasPlaceholders = /\[[^\]]+\]/.test(letterText);
   const hasLetter = letterText.length > 0;
+
+  const errorMessageText = error
+    ? [
+        error.message,
+        error.status === 429 && error.code !== "quota_exceeded"
+          ? "This is a temporary AI provider rate limit — your SIMS daily allowance is separate."
+          : null,
+        error.status === 503
+          ? "An administrator needs to verify the server Gemini configuration."
+          : null,
+        hasLetter ? "Your existing draft below has been kept intact." : null,
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : "";
 
   const handleCopy = async () => {
     if (!letterText.trim()) return;
@@ -54,7 +79,8 @@ export function OutputPanel({
       }
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownloadTxt = () => {
@@ -69,6 +95,9 @@ export function OutputPanel({
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+    setDownloaded(true);
+    if (downloadTimerRef.current) clearTimeout(downloadTimerRef.current);
+    downloadTimerRef.current = setTimeout(() => setDownloaded(false), 2500);
   };
 
   return (
@@ -90,13 +119,17 @@ export function OutputPanel({
       {error && (
         <ErrorNotice
           title={aiErrorTitle(error, "We couldn't generate your specialized letter")}
-          message={error.message}
+          message={errorMessageText}
           onRetry={error.retryable && canRegenerate ? onRegenerate : undefined}
         />
       )}
 
-      {generating ? (
-        <div className="flex min-h-[26rem] flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-6 text-center">
+      {generating && !hasLetter ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex min-h-[26rem] flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-6 text-center"
+        >
           <Spinner className="h-7 w-7" />
           <div className="space-y-1">
             <p className="text-sm font-medium text-slate-800">
@@ -123,6 +156,20 @@ export function OutputPanel({
         </div>
       ) : (
         <div className="space-y-3">
+          {generating && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex items-center gap-3 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-900"
+            >
+              <Spinner className="h-4 w-4 shrink-0" />
+              <span>
+                Generating a new draft{selectedTitle ? ` for ${selectedTitle}` : ""}… Your current draft stays intact if
+                this request fails.
+              </span>
+            </div>
+          )}
+
           {generatedForTitle && (
             <p className="text-xs text-slate-500">
               Tailored for <span className="font-medium text-slate-700">{generatedForTitle}</span> · Edit freely below.
@@ -151,23 +198,26 @@ export function OutputPanel({
             aria-label="Generated motivation letter"
             value={letterText}
             maxLength={MAX_LETTER_CHARS}
+            disabled={generating}
             onChange={(e) => onChangeText(e.target.value)}
             rows={20}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 font-serif text-[15px] leading-relaxed text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 font-serif text-[15px] leading-relaxed text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-50 disabled:text-slate-600"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" variant="secondary" onClick={handleCopy} disabled={!letterText.trim()}>
+              <Button type="button" variant="secondary" onClick={handleCopy} disabled={generating || !letterText.trim()}>
                 {copied ? <Check size={15} className="text-emerald-600" /> : <Copy size={15} />}
                 {copied ? "Copied!" : "Copy to Clipboard"}
               </Button>
-              <Button type="button" variant="secondary" onClick={handleDownloadTxt} disabled={!letterText.trim()}>
-                <Download size={15} /> Download .txt
+              <Button type="button" variant="secondary" onClick={handleDownloadTxt} disabled={generating || !letterText.trim()}>
+                {downloaded ? <Check size={15} className="text-emerald-600" /> : <Download size={15} />}
+                {downloaded ? "Downloaded .txt" : "Download .txt"}
               </Button>
             </div>
             <Button type="button" variant="ghost" onClick={onRegenerate} disabled={generating || !canRegenerate}>
-              <RefreshCw size={15} /> Regenerate
+              <RefreshCw size={15} className={generating ? "animate-spin" : undefined} />{" "}
+              {generating ? "Regenerating…" : "Regenerate"}
             </Button>
           </div>
 

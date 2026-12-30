@@ -134,7 +134,7 @@ export function TailoredLetterView() {
   }, [profile]);
 
   const handleGenerate = async () => {
-    if (!selectedOpportunity) return;
+    if (!selectedOpportunity || generating) return;
     setGenerating(true);
     setGenError(null);
 

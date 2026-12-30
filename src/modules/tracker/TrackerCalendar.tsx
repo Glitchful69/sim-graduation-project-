@@ -28,13 +28,25 @@ function toLocalDateKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-function parseYmdLocal(ymd: string): Date {
+function parseYmdLocal(ymd: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
   const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, (m || 1) - 1, d || 1);
+  const date = new Date(y, m - 1, d);
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getFullYear() !== y ||
+    date.getMonth() !== m - 1 ||
+    date.getDate() !== d
+  ) {
+    return null;
+  }
+  return date;
 }
 
 function formatReadableDate(ymd: string): string {
-  return parseYmdLocal(ymd).toLocaleDateString("en-US", {
+  const parsed = parseYmdLocal(ymd);
+  if (!parsed) return ymd;
+  return parsed.toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -60,7 +72,8 @@ export function TrackerCalendar({
 
     for (const app of applications) {
       if (!app.deadline) continue;
-      const dateKey = app.deadline.slice(0, 10);
+      const dateKey = app.deadline.trim().slice(0, 10);
+      if (!parseYmdLocal(dateKey)) continue;
       items.push({
         id: `cal-deadline-${app.id}`,
         kind: "deadline",
@@ -104,7 +117,8 @@ export function TrackerCalendar({
     () =>
       scheduleItems
         .filter((item) => item.kind === "deadline")
-        .map((item) => parseYmdLocal(item.dateKey)),
+        .map((item) => parseYmdLocal(item.dateKey))
+        .filter((d): d is Date => d !== null),
     [scheduleItems],
   );
 
@@ -112,7 +126,8 @@ export function TrackerCalendar({
     () =>
       scheduleItems
         .filter((item) => item.kind === "event")
-        .map((item) => parseYmdLocal(item.dateKey)),
+        .map((item) => parseYmdLocal(item.dateKey))
+        .filter((d): d is Date => d !== null),
     [scheduleItems],
   );
 
@@ -149,30 +164,34 @@ export function TrackerCalendar({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Month Calendar */}
-        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
-          <DayPicker
-            mode="single"
-            month={month}
-            onMonthChange={setMonth}
-            selected={selectedDay}
-            onSelect={setSelectedDay}
-            modifiers={{
-              deadline: deadlineDates,
-              event: eventDates,
-            }}
-            modifiersStyles={{
-              deadline: {
-                backgroundColor: "#fef3c7",
-                color: "#92400e",
-                fontWeight: 700,
-              },
-              event: {
-                backgroundColor: "#e0e7ff",
-                color: "#3730a3",
-                fontWeight: 700,
-              },
-            }}
-          />
+        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4 lg:col-span-5">
+          <div className="w-full overflow-x-auto">
+            <div className="mx-auto w-fit">
+              <DayPicker
+                mode="single"
+                month={month}
+                onMonthChange={setMonth}
+                selected={selectedDay}
+                onSelect={setSelectedDay}
+                modifiers={{
+                  deadline: deadlineDates,
+                  event: eventDates,
+                }}
+                modifiersStyles={{
+                  deadline: {
+                    backgroundColor: "#fef3c7",
+                    color: "#92400e",
+                    fontWeight: 700,
+                  },
+                  event: {
+                    backgroundColor: "#e0e7ff",
+                    color: "#3730a3",
+                    fontWeight: 700,
+                  },
+                }}
+              />
+            </div>
+          </div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-full bg-amber-200 ring-1 ring-amber-400" />
@@ -202,6 +221,13 @@ export function TrackerCalendar({
                 selectedDateKey
                   ? "Pick another highlighted date on the calendar or click 'Show all dates'."
                   : "Add deadlines or interviews to your tracked applications to see them here."
+              }
+              action={
+                selectedDateKey ? (
+                  <Button type="button" variant="secondary" onClick={() => setSelectedDay(undefined)}>
+                    Show all dates
+                  </Button>
+                ) : undefined
               }
             />
           ) : (

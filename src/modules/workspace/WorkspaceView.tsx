@@ -40,12 +40,18 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function isCvContent(content: Document["content"]): content is CvContent {
-  return Boolean(content && "personal" in content);
+  if (!isRecord(content)) return false;
+  return isRecord(content.personal);
 }
 
 function isLetterContent(content: Document["content"]): content is LetterContent {
-  return Boolean(content && "text" in content && !("personal" in content));
+  if (!isRecord(content) || "personal" in content) return false;
+  return typeof content.text === "string";
 }
 
 export function WorkspaceView() {
@@ -571,7 +577,7 @@ export function WorkspaceView() {
                 {/* Attach existing document (e.g., generated CV or letter) */}
                 {attachableDocuments.length > 0 && (
                   <div className="flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4">
-                    <div className="min-w-[240px] flex-1">
+                    <div className="min-w-0 flex-1 sm:min-w-[240px]">
                       <Select
                         label="Attach existing CV, letter, or document"
                         placeholder="Select a saved document..."
@@ -782,7 +788,13 @@ function DocumentRow({
       : isLetterContent(doc.content)
         ? doc.content.text
         : isCvContent(doc.content)
-          ? `${doc.content.personal.full_name} — ${doc.content.experience.length} experience, ${doc.content.education.length} education, ${doc.content.skills.length} skills`
+          ? `${doc.content.personal?.full_name?.trim() || "Untitled CV"} — ${
+              Array.isArray(doc.content.experience) ? doc.content.experience.length : 0
+            } experience, ${
+              Array.isArray(doc.content.education) ? doc.content.education.length : 0
+            } education, ${
+              Array.isArray(doc.content.skills) ? doc.content.skills.length : 0
+            } skills`
           : null;
 
   return (
@@ -840,7 +852,7 @@ function DocumentRow({
       </div>
 
       {isPreviewOpen && previewText && (
-        <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs whitespace-pre-wrap text-slate-700">
+        <div className="mt-2.5 overflow-x-auto break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs whitespace-pre-wrap text-slate-700">
           {previewText}
         </div>
       )}

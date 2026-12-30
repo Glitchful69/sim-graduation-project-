@@ -226,7 +226,7 @@ export function LandingView() {
       <section id="home" className="scroll-mt-24 border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-6">
-            <Badge tone="blue" className="px-3 py-1 font-semibold">
+            <Badge tone="blue" className="px-3 py-1 leading-snug font-semibold">
               Scholarships &amp; Internships Management System
             </Badge>
             <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance text-slate-900 sm:text-5xl">
@@ -396,7 +396,7 @@ export function LandingView() {
             </div>
             <Link
               href="/register"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-indigo-700 hover:text-indigo-800"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium text-indigo-700 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             >
               Get started free <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -461,7 +461,7 @@ export function LandingView() {
             </div>
             <Link
               href="/blogs"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-indigo-700 hover:text-indigo-800"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium text-indigo-700 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             >
               Browse all guides <ArrowRight size={15} aria-hidden="true" />
             </Link>

@@ -57,11 +57,11 @@ function profileToDraft(profile: Profile | null): FormDraft {
     grade_avg: profile?.grade_avg !== null && profile?.grade_avg !== undefined ? String(profile.grade_avg) : "",
     grade_scale:
       profile?.grade_scale !== null && profile?.grade_scale !== undefined ? String(profile.grade_scale) : "",
-    languages: profile?.languages ? profile.languages.map((l) => ({ ...l })) : [],
-    skills: profile?.skills ? [...profile.skills] : [],
-    experiences: profile?.experiences ? profile.experiences.map((e) => ({ ...e })) : [],
+    languages: Array.isArray(profile?.languages) ? profile.languages.map((l) => ({ ...l })) : [],
+    skills: Array.isArray(profile?.skills) ? [...profile.skills] : [],
+    experiences: Array.isArray(profile?.experiences) ? profile.experiences.map((e) => ({ ...e })) : [],
     career_objective: profile?.career_objective ?? "",
-    preferred_countries: profile?.preferred_countries ? [...profile.preferred_countries] : [],
+    preferred_countries: Array.isArray(profile?.preferred_countries) ? [...profile.preferred_countries] : [],
   };
 }
 
@@ -119,29 +119,50 @@ export function ProfileView() {
   const liveSnapshot = useMemo(() => draftToProfileSnapshot(draft, profile), [draft, profile]);
   const completeness = useMemo(() => computeProfileCompleteness(liveSnapshot), [liveSnapshot]);
 
+  const updateDraft = useCallback((updater: (prev: FormDraft) => FormDraft, clearErrorKeys?: string[]) => {
+    setDraft(updater);
+    setSavedNotice(false);
+    if (clearErrorKeys?.length) {
+      setFieldErrors((prev) => {
+        let changed = false;
+        const next = { ...prev };
+        for (const key of clearErrorKeys) {
+          if (key in next) {
+            delete next[key];
+            changed = true;
+          }
+        }
+        return changed ? next : prev;
+      });
+    }
+  }, []);
+
   function addLanguage() {
-    setDraft((d) => ({
+    updateDraft((d) => ({
       ...d,
       languages: [...d.languages, { language: "", cefr: "B2", test: "", score: "" }],
     }));
   }
 
   function updateLanguage(index: number, patch: Partial<LanguageEntry>) {
-    setDraft((d) => ({
-      ...d,
-      languages: d.languages.map((item, i) => (i === index ? { ...item, ...patch } : item)),
-    }));
+    updateDraft(
+      (d) => ({
+        ...d,
+        languages: d.languages.map((item, i) => (i === index ? { ...item, ...patch } : item)),
+      }),
+      [`languages.${index}.language`],
+    );
   }
 
   function removeLanguage(index: number) {
-    setDraft((d) => ({
+    updateDraft((d) => ({
       ...d,
       languages: d.languages.filter((_, i) => i !== index),
     }));
   }
 
   function addExperience() {
-    setDraft((d) => ({
+    updateDraft((d) => ({
       ...d,
       experiences: [
         ...d.experiences,
@@ -151,14 +172,17 @@ export function ProfileView() {
   }
 
   function updateExperience(index: number, patch: Partial<Experience>) {
-    setDraft((d) => ({
-      ...d,
-      experiences: d.experiences.map((item, i) => (i === index ? { ...item, ...patch } : item)),
-    }));
+    updateDraft(
+      (d) => ({
+        ...d,
+        experiences: d.experiences.map((item, i) => (i === index ? { ...item, ...patch } : item)),
+      }),
+      [`experiences.${index}.title`, `experiences.${index}.organization`, `experiences.${index}.end_date`],
+    );
   }
 
   function removeExperience(index: number) {
-    setDraft((d) => ({
+    updateDraft((d) => ({
       ...d,
       experiences: d.experiences.filter((_, i) => i !== index),
     }));
@@ -166,6 +190,7 @@ export function ProfileView() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (saving) return;
     setSavedNotice(false);
     setSaveError(null);
     setFieldErrors({});
@@ -330,7 +355,7 @@ export function ProfileView() {
               label="Full name"
               name="full_name"
               value={draft.full_name}
-              onChange={(e) => setDraft((d) => ({ ...d, full_name: e.target.value }))}
+              onChange={(e) => updateDraft((d) => ({ ...d, full_name: e.target.value }))}
               placeholder="e.g. Nour Hassan"
             />
             <Input
@@ -348,7 +373,7 @@ export function ProfileView() {
               label="Nationality *"
               name="nationality"
               value={draft.nationality}
-              onChange={(e) => setDraft((d) => ({ ...d, nationality: e.target.value }))}
+              onChange={(e) => updateDraft((d) => ({ ...d, nationality: e.target.value }), ["nationality"])}
               placeholder="e.g. Egypt"
               error={fieldErrors.nationality}
               required
@@ -357,7 +382,9 @@ export function ProfileView() {
               label="Intended field of study *"
               name="intended_field"
               value={draft.intended_field}
-              onChange={(e) => setDraft((d) => ({ ...d, intended_field: e.target.value as Field | "" }))}
+              onChange={(e) =>
+                updateDraft((d) => ({ ...d, intended_field: e.target.value as Field | "" }), ["intended_field"])
+              }
               options={FIELD_OPTIONS}
               placeholder="Select field of study"
               error={fieldErrors.intended_field}
@@ -369,7 +396,9 @@ export function ProfileView() {
               label="Current education level *"
               name="current_level"
               value={draft.current_level}
-              onChange={(e) => setDraft((d) => ({ ...d, current_level: e.target.value as EducationLevel | "" }))}
+              onChange={(e) =>
+                updateDraft((d) => ({ ...d, current_level: e.target.value as EducationLevel | "" }), ["current_level"])
+              }
               options={CURRENT_LEVEL_OPTIONS}
               placeholder="Select current level"
               error={fieldErrors.current_level}
@@ -378,7 +407,9 @@ export function ProfileView() {
               label="Target degree level *"
               name="target_level"
               value={draft.target_level}
-              onChange={(e) => setDraft((d) => ({ ...d, target_level: e.target.value as TargetLevel | "" }))}
+              onChange={(e) =>
+                updateDraft((d) => ({ ...d, target_level: e.target.value as TargetLevel | "" }), ["target_level"])
+              }
               options={TARGET_LEVEL_OPTIONS}
               placeholder="Select target level"
               error={fieldErrors.target_level}
@@ -393,7 +424,7 @@ export function ProfileView() {
               step="0.01"
               min="0"
               value={draft.grade_avg}
-              onChange={(e) => setDraft((d) => ({ ...d, grade_avg: e.target.value }))}
+              onChange={(e) => updateDraft((d) => ({ ...d, grade_avg: e.target.value }), ["grade_avg"])}
               placeholder="e.g. 3.4"
               error={fieldErrors.grade_avg}
             />
@@ -405,22 +436,30 @@ export function ProfileView() {
                 step="0.1"
                 min="0.1"
                 value={draft.grade_scale}
-                onChange={(e) => setDraft((d) => ({ ...d, grade_scale: e.target.value }))}
+                onChange={(e) => updateDraft((d) => ({ ...d, grade_scale: e.target.value }), ["grade_scale", "grade_avg"])}
                 placeholder="e.g. 4.0 or 100"
                 error={fieldErrors.grade_scale}
               />
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-xs text-slate-500">Quick scale:</span>
-                {GRADE_SCALE_PRESETS.map((scale) => (
-                  <button
-                    key={scale}
-                    type="button"
-                    onClick={() => setDraft((d) => ({ ...d, grade_scale: String(scale) }))}
-                    className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-100"
-                  >
-                    {scale}
-                  </button>
-                ))}
+                {GRADE_SCALE_PRESETS.map((scale) => {
+                  const active = draft.grade_scale === String(scale);
+                  return (
+                    <button
+                      key={scale}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => updateDraft((d) => ({ ...d, grade_scale: String(scale) }), ["grade_scale", "grade_avg"])}
+                      className={`rounded border px-2 py-0.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                        active
+                          ? "border-indigo-600 bg-indigo-50 font-medium text-indigo-700"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      }`}
+                    >
+                      {scale}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -484,7 +523,7 @@ export function ProfileView() {
                     <Button
                       type="button"
                       variant="ghost"
-                      aria-label="Remove language"
+                      aria-label={`Remove ${lang.language.trim() || `language #${idx + 1}`}`}
                       onClick={() => removeLanguage(idx)}
                       className="text-red-600 hover:bg-red-50"
                     >
@@ -508,14 +547,14 @@ export function ProfileView() {
             label="Skills"
             placeholder="Type a skill and press Enter (e.g. Python, Data Analysis)"
             values={draft.skills}
-            onChange={(skills) => setDraft((d) => ({ ...d, skills }))}
+            onChange={(skills) => updateDraft((d) => ({ ...d, skills }))}
           />
 
           <TagInput
             label="Preferred countries"
             placeholder="Type a country and press Enter (e.g. Germany, Canada)"
             values={draft.preferred_countries}
-            onChange={(preferred_countries) => setDraft((d) => ({ ...d, preferred_countries }))}
+            onChange={(preferred_countries) => updateDraft((d) => ({ ...d, preferred_countries }))}
           />
         </Card>
 
@@ -612,28 +651,36 @@ export function ProfileView() {
             rows={3}
             name="career_objective"
             value={draft.career_objective}
-            onChange={(e) => setDraft((d) => ({ ...d, career_objective: e.target.value }))}
+            onChange={(e) => updateDraft((d) => ({ ...d, career_objective: e.target.value }))}
             placeholder="e.g. Specialize in applied machine learning and build accessible educational tools..."
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
           />
         </Card>
 
         {saveError && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            <AlertCircle size={16} className="shrink-0" />
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            <AlertCircle size={16} className="shrink-0" aria-hidden />
             <span>{saveError}</span>
           </div>
         )}
 
         {savedNotice && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-            <CheckCircle2 size={16} className="shrink-0" />
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          >
+            <CheckCircle2 size={16} className="shrink-0" aria-hidden />
             <span>Profile saved successfully.</span>
           </div>
         )}
 
         <div className="flex justify-end">
           <Button type="submit" disabled={saving}>
+            {saving && <Spinner className="h-4 w-4 border-white/40 border-t-white" />}
             {saving ? "Saving..." : "Save profile"}
           </Button>
         </div>

@@ -3,7 +3,8 @@ import { differenceInCalendarDays, format, isValid, parseISO } from "date-fns";
 import { Bookmark, BookmarkCheck, CircleAlert, CircleCheck, CircleQuestionMark, CircleX, RotateCcw } from "lucide-react";
 import { Badge, Button, Spinner } from "@/components/ui";
 import { TIER_LABELS, type RequirementStatus, type Tier } from "@/lib/enums";
-import { cn } from "@/lib/utils";
+import { isExpired } from "@/lib/p3/eligibility";
+import { cn, todayISO } from "@/lib/utils";
 
 export const TIER_TONES: Record<Tier, "green" | "amber" | "red"> = {
   eligible: "green",
@@ -103,14 +104,44 @@ export function formatDate(iso: string): string {
   return isValid(d) ? format(d, "MMM d, yyyy") : iso;
 }
 
-/** "Closes Jan 20, 2027 · in 32 days" */
+/** Consistent open vs. past-deadline badge across list and detail views. */
+export function DeadlineStatusBadge({ deadline, className }: { deadline: string; className?: string }) {
+  const expired = isExpired({ deadline }, todayISO());
+  return expired ? (
+    <Badge
+      tone="neutral"
+      className={cn("border border-slate-300 bg-slate-100 text-slate-600", className)}
+    >
+      Past deadline
+    </Badge>
+  ) : (
+    <Badge
+      tone="green"
+      className={cn("border border-emerald-200 bg-emerald-50 text-emerald-700", className)}
+    >
+      Open
+    </Badge>
+  );
+}
+
+/** "Deadline Jan 20, 2027 · in 32 days" */
 export function DeadlineText({ deadline, className }: { deadline: string; className?: string }) {
   const d = parseISO(deadline);
   const days = isValid(d) ? differenceInCalendarDays(d, new Date()) : null;
   const when =
-    days === null ? "" : days < 0 ? "closed" : days === 0 ? "closes today" : days === 1 ? "tomorrow" : `in ${days} days`;
+    days === null ? "" : days < 0 ? "past deadline" : days === 0 ? "closes today" : days === 1 ? "tomorrow" : `in ${days} days`;
   return (
-    <span className={cn("text-sm", days !== null && days >= 0 && days <= 7 ? "font-medium text-amber-700" : "text-slate-600", className)}>
+    <span
+      className={cn(
+        "text-sm",
+        days !== null && days < 0
+          ? "text-slate-500"
+          : days !== null && days >= 0 && days <= 7
+            ? "font-medium text-amber-700"
+            : "text-slate-600",
+        className,
+      )}
+    >
       Deadline {formatDate(deadline)}
       {when && ` · ${when}`}
     </span>
